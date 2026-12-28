@@ -80,6 +80,15 @@ function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 $('prepare').onclick=()=>{
  const story=$('story').value.trim();
  if(!story){alert('اكتب وصف المشهد أولاً');return;}
+ const selectedImage = reference.files[0];
+if (selectedImage) {
+  const img = document.createElement("img");
+  img.src = URL.createObjectURL(selectedImage);
+  img.style.width = "100%";
+  img.style.maxWidth = "250px";
+  img.style.borderRadius = "12px";
+  $("preview").appendChild(img);
+}
  $('preview').innerHTML='<b>'+safe($('project').value)+'</b><br>النمط: '+safe($('style').value)+'<br>الكاميرا: '+safe($('camera').value)+'<hr>'+safe(story)+'<br><small>تم تجهيز الوصف. لم يتم توليد فيديو بعد.</small>';
 };
 $('save').onclick=()=>{
