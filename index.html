@@ -60,6 +60,21 @@ footer{text-align:center;padding:20px;color:#7594af;font-size:12px}
 </main>
 <footer>DARK STUDIO · YOUR VISION, YOUR WORLD</footer>
 <script>
+ const reference = document.getElementById("reference");
+const referencePreview = document.getElementById("referencePreview");
+
+reference.addEventListener("change", () => {
+  const file = reference.files[0];
+  if (!file) return;
+
+  referencePreview.innerHTML = "";
+  const img = document.createElement("img");
+  img.src = URL.createObjectURL(file);
+  img.style.width = "100%";
+  img.style.maxWidth = "250px";
+  img.style.borderRadius = "12px";
+  referencePreview.appendChild(img);
+});
 const $=id=>document.getElementById(id);
 function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 $('prepare').onclick=()=>{
