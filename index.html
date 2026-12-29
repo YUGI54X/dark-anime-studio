@@ -1,3 +1,4 @@
+```html
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
@@ -227,7 +228,7 @@ footer{
 
    <p>
     <small>
-     مولّد اللقطات يعمل محلياً باستخدام قوالب تلقائية.
+     مولّد اللقطات يعمل محلياً باستخدام قوالب سينمائية تلقائية.
      توليد الصور والفيديو يحتاج ربط محرك ذكاء اصطناعي في مرحلة لاحقة.
     </small>
    </p>
@@ -279,50 +280,97 @@ $("reference").addEventListener("change",()=>{
  $("referencePreview").appendChild(img);
 });
 
-// قوالب بناء اللقطات
+// مراحل السيناريو السينمائي
 const shotTemplates = [
  {
-  name:"المشهد الافتتاحي",
-  camera:"لقطة واسعة تكشف المكان والبيئة المحيطة.",
-  action:"تظهر الشخصية في بداية المشهد وسط أجواء سينمائية."
+  title:"التأسيس السينمائي",
+  action:"تبدأ اللقطة بكشف الشخصية داخل البيئة المحيطة. تظهر تفاصيل المكان تدريجياً، وتتحرك العناصر المحيطة بشكل طبيعي.",
+  camera:"لقطة واسعة تبدأ من مسافة بعيدة ثم تتقدم ببطء نحو الشخصية.",
+  effect:"إضاءة سينمائية هادئة، تفاصيل بيئية واضحة، وغبار خفيف في الهواء."
  },
  {
-  name:"ظهور الشخصية",
-  camera:"الكاميرا تقترب تدريجياً من الشخصية.",
-  action:"تظهر ملامح الشخصية بوضوح مع حركة خفيفة للشعر والملابس."
+  title:"الاقتراب من الشخصية",
+  action:"تظهر الشخصية بشكل أوضح، وتتحرك الملابس والشعر مع الرياح. تبقى ملامح الشخصية ثابتة ومتناسقة.",
+  camera:"اقتراب تدريجي مع تتبع حركة الشخصية.",
+  effect:"حركة هواء ناعمة وجزيئات غبار مضاءة."
  },
  {
-  name:"لقطة تعبيرية",
-  camera:"لقطة قريبة جداً على الوجه والعينين.",
-  action:"تعبير الشخصية يتغير ليعكس التوتر والتركيز."
+  title:"التركيز والتعبير",
+  action:"تنتقل اللقطة إلى تعبير وجه الشخصية. تتحرك العينان باتجاه الحدث ويظهر التركيز على ملامحها.",
+  camera:"لقطة قريبة على الوجه والعينين مع حركة كاميرا دقيقة.",
+  effect:"إضاءة درامية وظلال واضحة وتفاصيل مرسومة بدقة."
  },
  {
-  name:"تصاعد الحدث",
-  camera:"حركة كاميرا تتبع الشخصية من الجانب.",
-  action:"تبدأ الحركة بالتصاعد وتتحرك البيئة المحيطة."
+  title:"بداية التصاعد",
+  action:"تتغير أجواء المشهد تدريجياً. تتفاعل الشخصية مع محيطها وتبدأ الحركة بالتصاعد.",
+  camera:"حركة تتبع جانبية مع انتقال سينمائي سلس.",
+  effect:"تطاير الغبار وتحرك العناصر المحيطة مع زيادة التباين."
  },
  {
-  name:"لحظة الحركة",
-  camera:"لقطة ديناميكية سريعة مع حركة تتبع.",
-  action:"تقوم الشخصية بحركة قوية تتناسب مع وصف المشهد."
+  title:"الاستعداد للحركة",
+  action:"تستعد الشخصية للحركة التالية، وتظهر تفاصيل وضعية الجسم واليدين والملابس بوضوح.",
+  camera:"حركة ديناميكية تقترب من الشخصية ثم تتبعها.",
+  effect:"تأثيرات ضوئية متصاعدة وتفاصيل حركة واضحة."
  },
  {
-  name:"لقطة التأثير",
-  camera:"الكاميرا تدور حول الشخصية ببطء.",
-  action:"تظهر مؤثرات بصرية وإضاءة درامية حول الشخصية."
+  title:"انطلاق الحركة",
+  action:"تبدأ الشخصية الحركة الأساسية للمشهد. تتفاعل البيئة مع الحركة وتظهر تفاصيل الحركة في كل إطار.",
+  camera:"تتبع سريع للشخصية مع انتقالات حركية سينمائية.",
+  effect:"تأثير حركة واضح وغبار وحطام متحرك بحسب البيئة."
  },
  {
-  name:"ذروة المشهد",
-  camera:"لقطة واسعة سينمائية ثم اقتراب سريع.",
-  action:"تصل الأحداث إلى ذروتها وتظهر قوة اللحظة."
+  title:"تصاعد المؤثرات",
+  action:"تزداد قوة الحدث وتصبح الحركة أكثر كثافة. تبرز الشخصية في مركز التكوين السينمائي.",
+  camera:"دوران جزئي حول الشخصية مع تتبع الحركة.",
+  effect:"إضاءة قوية ومؤثرات بصرية متدرجة وجزيئات متطايرة."
  },
  {
-  name:"الخاتمة",
-  camera:"الكاميرا تبتعد تدريجياً.",
-  action:"تنتهي اللقطة بصورة سينمائية ثابتة للشخصية."
+  title:"اللحظة البطولية",
+  action:"تصل اللقطة إلى لحظتها الأكثر تأثيراً. تظهر الشخصية بثبات وقوة وسط التغيرات المحيطة.",
+  camera:"انتقال سريع إلى زاوية بطولية ثم تثبيت الكاميرا.",
+  effect:"تباين سينمائي قوي وإضاءة درامية وتأثيرات بصرية بارزة."
+ },
+ {
+  title:"رد فعل البيئة",
+  action:"تظهر آثار الحدث على المكان المحيط. تتحرك الأتربة والعناصر القريبة بينما تستمر الشخصية في المشهد.",
+  camera:"لقطة واسعة متحركة تكشف البيئة والشخصية معاً.",
+  effect:"موجات هواء وغبار متحرك وتفاصيل بيئية."
+ },
+ {
+  title:"ذروة المشهد",
+  action:"تصل الأحداث إلى الذروة البصرية. تتكامل حركة الشخصية مع المؤثرات المحيطة في لحظة سينمائية قوية.",
+  camera:"حركة تتبع سريعة تنتهي بلقطة واسعة واضحة.",
+  effect:"تأثيرات ضوئية قوية وتفاصيل حركة بأسلوب Sakuga."
+ },
+ {
+  title:"الهدوء بعد الذروة",
+  action:"تبدأ الحركة بالهدوء تدريجياً. تستقر الشخصية بينما تستمر العناصر الصغيرة في التحرك حولها.",
+  camera:"تراجع تدريجي للكاميرا مع حركة ناعمة.",
+  effect:"تراجع المؤثرات تدريجياً مع بقاء الغبار والإضاءة في الخلفية."
+ },
+ {
+  title:"الخاتمة السينمائية",
+  action:"تنتهي اللقطة بتكوين سينمائي يظهر الشخصية في مركز المشهد. تستقر الحركة وتبقى الصورة الختامية واضحة.",
+  camera:"ابتعاد بطيء للكاميرا مع تثبيت التكوين النهائي.",
+  effect:"إضاءة ختامية متوازنة وتفاصيل خلفية واضحة."
  }
 ];
 
+// اختيار حركة الكاميرا حسب الإعداد
+function cameraDirection(templateCamera, selectedCamera){
+ switch(selectedCamera){
+  case "Close-up":
+   return "تركيز قريب على الشخصية، مع الحفاظ على حركة الكاميرا التالية: " + templateCamera;
+  case "Wide cinematic shot":
+   return "تكوين واسع يظهر الشخصية والبيئة، مع الحركة التالية: " + templateCamera;
+  case "Orbit camera":
+   return "حركة دوران حول الشخصية، مع تنفيذ الحركة التالية: " + templateCamera;
+  default:
+   return "Dynamic tracking shot: " + templateCamera;
+ }
+}
+
+// إنشاء السيناريو
 function buildShots(){
  const story = $("story").value.trim();
 
@@ -336,35 +384,49 @@ function buildShots(){
  const duration = Number($("duration").value);
  const count = Number($("shotCount").value);
  const eachDuration = duration / count;
+ const selectedCamera = $("camera").value;
+ const selectedStyle = $("style").value;
 
  generatedShots = [];
 
  for(let i=0;i<count;i++){
-  const template = shotTemplates[i % shotTemplates.length];
+
+  // توزيع المراحل على طول السيناريو
+  const templateIndex = count === 1
+   ? 0
+   : Math.round(i * (shotTemplates.length - 1) / (count - 1));
+
+  const template = shotTemplates[templateIndex];
 
   const start = i * eachDuration;
   const end = (i+1) * eachDuration;
 
+  const description =
+   template.action +
+   " الشخصية: " + character +
+   " من أنمي: " + anime + ". " +
+   "استمرارية المشهد: " + story;
+
   generatedShots.push({
    number:i+1,
-   title:template.name,
+   title:template.title,
    start:Number(start.toFixed(2)),
    end:Number(end.toFixed(2)),
    duration:Number(eachDuration.toFixed(2)),
    character:character,
    anime:anime,
-   description:
-    template.action +
-    " الشخصية: " + character +
-    ". وصف المشهد الأساسي: " + story,
-   camera:template.camera,
-   style:$("style").value
+   description:description,
+   camera:cameraDirection(template.camera,selectedCamera),
+   effects:template.effect,
+   style:selectedStyle,
+   originalStory:story
   });
  }
 
  renderShots();
 }
 
+// عرض اللقطات
 function renderShots(){
  const container = $("shots");
  container.innerHTML = "";
@@ -374,15 +436,22 @@ function renderShots(){
   card.className = "shot";
 
   card.innerHTML =
-   "<h3>اللقطة " + shot.number + ": " +
+   "<h3>🎬 اللقطة " + shot.number + ": " +
    safe(shot.title) + "</h3>" +
+
    "<small>من " + shot.start + " إلى " +
    shot.end + " ثانية · مدة اللقطة " +
    shot.duration + " ثانية</small>" +
-   "<p><b>الوصف:</b> " +
+
+   "<p><b>وصف الحركة:</b> " +
    safe(shot.description) + "</p>" +
-   "<p><b>الكاميرا:</b> " +
+
+   "<p><b>حركة الكاميرا:</b> " +
    safe(shot.camera) + "</p>" +
+
+   "<p><b>المؤثرات:</b> " +
+   safe(shot.effects) + "</p>" +
+
    "<p><b>النمط:</b> " +
    safe(shot.style) + "</p>";
 
@@ -398,7 +467,7 @@ function renderShots(){
   "<br>النمط: " + safe($("style").value) +
   "<br>الكاميرا: " + safe($("camera").value) +
   "<hr>" + safe($("story").value) +
-  "<br><small>تم إنشاء أوصاف اللقطات محلياً. لم يتم توليد فيديو.</small>";
+  "<br><small>تم تجهيز السيناريو والأوصاف محلياً. لم يتم توليد فيديو.</small>";
 }
 
 // زر إنشاء اللقطات
@@ -425,7 +494,9 @@ function getProjectData(){
   duration:$("duration").value,
   shotCount:$("shotCount").value,
   referenceFileName:referenceFileName,
-  shots:generatedShots
+  shots:generatedShots,
+  generator:"Dark Studio Local Cinematic Templates",
+  generatedAt:new Date().toISOString()
  };
 }
 
@@ -476,9 +547,11 @@ $("export").onclick = ()=>{
 
  link.href = url;
  link.download = "dark-studio-project.json";
+ document.body.appendChild(link);
  link.click();
+ link.remove();
 
- URL.revokeObjectURL(url);
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
 };
 
 // استعادة المشروع المحفوظ
@@ -513,3 +586,4 @@ window.addEventListener("load",()=>{
 
 </body>
 </html>
+```
