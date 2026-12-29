@@ -14,131 +14,71 @@
 }
 *{box-sizing:border-box}
 body{
- margin:0;
- background:var(--bg);
- color:#f4faff;
+ margin:0;background:var(--bg);color:#f4faff;
  font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
 }
 header{
- height:58px;
- display:flex;
- align-items:center;
- justify-content:space-between;
- padding:0 18px;
- background:#030b1bef;
- border-bottom:1px solid #0878bb;
- position:sticky;
- top:0;
- z-index:3;
+ height:58px;display:flex;align-items:center;
+ justify-content:space-between;padding:0 18px;
+ background:#030b1bef;border-bottom:1px solid #0878bb;
+ position:sticky;top:0;z-index:3;
 }
-.logo{
- font-size:23px;
- font-weight:900;
- font-style:italic;
-}
+.logo{font-size:23px;font-weight:900;font-style:italic}
 .logo span{color:#00caff}
 nav{display:flex;gap:18px}
-nav a{
- color:#e8f7ff;
- text-decoration:none;
- font-size:13px;
-}
+nav a{color:#e8f7ff;text-decoration:none;font-size:13px}
 main{max-width:1600px;margin:auto}
-.hero-image{
- display:block;
- width:100%;
- height:auto;
-}
+.hero-image{display:block;width:100%;height:auto}
 .tools{
- padding:18px;
- display:grid;
- grid-template-columns:1.25fr .75fr;
- gap:16px;
+ padding:18px;display:grid;
+ grid-template-columns:1.25fr .75fr;gap:16px;
 }
 .panel{
  background:linear-gradient(145deg,#0a1b32,#050d1b);
- border:1px solid #1268a9;
- border-radius:15px;
- padding:16px;
- box-shadow:0 0 24px #007bff18;
+ border:1px solid #1268a9;border-radius:15px;
+ padding:16px;box-shadow:0 0 24px #007bff18;
 }
-h2{
- font-size:19px;
- color:#5bdfff;
- margin:0 0 14px;
-}
+h2{font-size:19px;color:#5bdfff;margin:0 0 14px}
 label{
- display:block;
- margin:12px 0 6px;
- color:#b9d7ee;
- font-size:13px;
+ display:block;margin:12px 0 6px;
+ color:#b9d7ee;font-size:13px;
 }
 input,textarea,select{
- width:100%;
- padding:12px;
- border-radius:10px;
- border:1px solid #1a5a88;
- background:#030d1b;
- color:white;
- font:inherit;
+ width:100%;padding:12px;border-radius:10px;
+ border:1px solid #1a5a88;background:#030d1b;
+ color:white;font:inherit;
 }
-textarea{
- min-height:120px;
- resize:vertical;
-}
+textarea{min-height:120px;resize:vertical}
 button{
- margin-top:12px;
- padding:12px 18px;
- border:1px solid #00baff;
- border-radius:10px;
+ margin-top:12px;padding:12px 18px;
+ border:1px solid #00baff;border-radius:10px;
  background:linear-gradient(110deg,#0079e8,#00baff);
- color:white;
- font-weight:800;
- cursor:pointer;
+ color:white;font-weight:800;cursor:pointer;
 }
+button:disabled{opacity:.55;cursor:wait}
 .secondary{background:#07182d}
 #preview{
- padding:12px;
- border:1px dashed #1679b7;
- border-radius:10px;
- color:#b8eaff;
- min-height:110px;
- line-height:1.8;
- overflow-wrap:anywhere;
+ padding:12px;border:1px dashed #1679b7;
+ border-radius:10px;color:#b8eaff;min-height:110px;
+ line-height:1.8;overflow-wrap:anywhere;
 }
 #preview img,#referencePreview img{
- display:block;
- width:100%;
- max-width:250px;
- margin-top:12px;
- border-radius:12px;
+ display:block;width:100%;max-width:250px;
+ margin-top:12px;border-radius:12px;
 }
-#shots{
- display:grid;
- gap:12px;
- margin-top:15px;
-}
+#shots{display:grid;gap:12px;margin-top:15px}
 .shot{
- padding:13px;
- border:1px solid #1268a9;
- border-radius:12px;
- background:#06152a;
- line-height:1.8;
+ padding:13px;border:1px solid #1268a9;
+ border-radius:12px;background:#06152a;line-height:1.8;
 }
-.shot h3{
- color:#5bdfff;
- margin:0 0 7px;
- font-size:15px;
-}
+.shot h3{color:#5bdfff;margin:0 0 7px;font-size:15px}
 .shot p{margin:5px 0;color:#d8eafa}
 .shot small{color:#80bde2}
 small{color:#8faec7}
-footer{
- text-align:center;
- padding:20px;
- color:#7594af;
- font-size:12px;
-}
+#videoStatus{margin-top:14px;line-height:1.8;overflow-wrap:anywhere}
+#videoResult video{width:100%;border-radius:12px;margin-top:12px}
+#videoResult a{display:inline-block;color:#5bdfff;margin-top:12px}
+footer{text-align:center;padding:20px;color:#7594af;font-size:12px}
 @media(max-width:720px){
  header{height:54px;padding:0 10px}
  .logo{font-size:18px}
@@ -162,11 +102,9 @@ footer{
 
 <main id="home">
 
- <img
-  class="hero-image"
+ <img class="hero-image"
   src="./IMG-20261229-WA0001.jpg"
-  alt="Dark Studio"
- >
+  alt="Dark Studio">
 
  <section class="tools" id="editor">
 
@@ -183,8 +121,7 @@ footer{
    <input id="anime" placeholder="مثال: Naruto">
 
    <label for="story">وصف المشهد</label>
-   <textarea id="story"
-    placeholder="اكتب وصف المشهد والحركة والإضاءة..."></textarea>
+   <textarea id="story" placeholder="اكتب وصف المشهد والحركة والإضاءة..."></textarea>
 
    <label for="reference">صورة مرجعية للشخصية</label>
    <input id="reference" type="file" accept="image/*">
@@ -222,13 +159,16 @@ footer{
 
    <button id="generateShots">إنشاء اللقطات تلقائياً</button>
    <button id="prepare" class="secondary">تجهيز وصف المشروع</button>
+   <button id="generateVideo">🎥 توليد الفيديو فعلياً</button>
+   <div id="videoStatus"></div>
+   <div id="videoResult"></div>
    <button id="save" class="secondary">حفظ المشروع على هذا الجهاز</button>
    <button id="export" class="secondary">تصدير ملف JSON</button>
 
    <p>
     <small>
-     المولد المحلي يحلل نوع المشهد ويختار تسلسلاً سينمائياً مناسباً.
-     توليد الصور والفيديو يحتاج ربط محرك ذكاء اصطناعي في مرحلة لاحقة.
+     يتم تجهيز السيناريو محلياً وإرسال وصف المشهد إلى محرك الفيديو المتصل.
+     المحرك الحالي يولّد مقطعاً تجريبياً قصيراً.
     </small>
    </p>
   </div>
@@ -244,9 +184,7 @@ footer{
  </section>
 </main>
 
-<footer>
- DARK STUDIO · YOUR VISION, YOUR WORLD
-</footer>
+<footer>DARK STUDIO · YOUR VISION, YOUR WORLD</footer>
 
 <script>
 const $ = id => document.getElementById(id);
@@ -254,14 +192,12 @@ const $ = id => document.getElementById(id);
 let generatedShots = [];
 let referenceFileName = "";
 let referenceURL = null;
+let generatedVideoURL = null;
 
 function safe(s){
  return String(s).replace(/[&<>"']/g,c=>({
-  '&':'&amp;',
-  '<':'&lt;',
-  '>':'&gt;',
-  '"':'&quot;',
-  "'":'&#39;'
+  '&':'&amp;','<':'&lt;','>':'&gt;',
+  '"':'&quot;',"'":'&#39;'
  }[c]));
 }
 
@@ -274,7 +210,6 @@ $("reference").addEventListener("change",()=>{
   URL.revokeObjectURL(referenceURL);
   referenceURL = null;
  }
-
  if(!file) return;
 
  referenceFileName = file.name;
@@ -286,243 +221,66 @@ $("reference").addEventListener("change",()=>{
  $("referencePreview").appendChild(img);
 });
 
-// تسلسل مشهد تناول الطعام
+// قوالب المشاهد
 const foodScene = [
- {
-  title:"تأسيس المكان",
-  action:"تبدأ اللقطة بكشف مطعم الرامين داخل القرية. تظهر طاولات المطعم وأدوات الطعام والزبائن في الخلفية. تجلس الشخصية أمام المنضدة.",
-  camera:"لقطة واسعة للمطعم ثم حركة تقدم تدريجية باتجاه الشخصية.",
-  effect:"إضاءة دافئة، بخار خفيف يتصاعد من المطبخ، وتفاصيل خلفية حية."
- },
- {
-  title:"ظهور وجبة الرامين",
-  action:"يُقدَّم وعاء رامين ساخن أمام الشخصية. يظهر النودلز والمرق والإضافات بوضوح، ويتصاعد البخار من الوعاء.",
-  camera:"حركة كاميرا تنخفض نحو الوعاء ثم تكشف وجه الشخصية.",
-  effect:"بخار ناعم وإضاءة دافئة وانعكاسات على سطح المرق."
- },
- {
-  title:"ردة فعل الشخصية",
-  action:"تنظر الشخصية إلى وعاء الرامين بحماس واضح. تبتسم وتقترب قليلاً من الطعام، مع تعبير وجه طبيعي ومتناسق.",
-  camera:"لقطة قريبة على الوجه ثم انتقال سلس نحو الطعام.",
-  effect:"إضاءة ناعمة تبرز تعبيرات الوجه وتفاصيل العينين."
- },
- {
-  title:"الاستعداد لتناول الطعام",
-  action:"تمسك الشخصية عيدان الطعام بيديها بطريقة طبيعية، وتستعد لالتقاط النودلز من الوعاء.",
-  camera:"لقطة قريبة على اليدين والوعاء مع حركة تتبع دقيقة.",
-  effect:"تفاصيل حركة اليدين وبخار الطعام المتصاعد."
- },
- {
-  title:"رفع النودلز",
-  action:"ترفع الشخصية كمية من النودلز باستخدام عيدان الطعام. تتحرك خيوط النودلز بشكل طبيعي ويظل الوعاء في مكانه.",
-  camera:"حركة صاعدة تتبع النودلز من الوعاء إلى مستوى الوجه.",
-  effect:"تفاصيل دقيقة للنودلز والبخار مع حركة انسيابية."
- },
- {
-  title:"تناول الرامين",
-  action:"تبدأ الشخصية بتناول النودلز بحماس. تتحرك اليدان والرأس بصورة طبيعية، ويظهر استمتاعها بالوجبة.",
-  camera:"لقطة جانبية متحركة تتبع حركة الشخصية أثناء الأكل.",
-  effect:"حركة شعر وملابس خفيفة وتفاصيل تعبيرية بأسلوب الأنمي."
- },
- {
-  title:"الاستمتاع بالطعام",
-  action:"تغلق الشخصية عينيها للحظة وتبتسم بسعادة بعد تذوق الرامين. تظهر ردة فعل مرحة وطبيعية.",
-  camera:"لقطة قريبة على الوجه مع حركة كاميرا هادئة.",
-  effect:"إضاءة دافئة وتعبيرات وجه واضحة وتفاصيل أنمي ناعمة."
- },
- {
-  title:"استمرار الوجبة",
-  action:"تعود الشخصية إلى تناول الرامين بحماس، وتلتقط كمية أخرى من النودلز بينما يبقى الوعاء أمامها.",
-  camera:"حركة جانبية قصيرة تتبع اليدين والوجه.",
-  effect:"بخار متحرك وتفاصيل طعام واضحة وحركة سلسة."
- },
- {
-  title:"لقطة المطعم",
-  action:"تظهر أجواء المطعم حول الشخصية. يتحرك العامل والزبائن في الخلفية بصورة طبيعية بينما تواصل الشخصية تناول الطعام.",
-  camera:"حركة واسعة تكشف المنضدة والمطعم والشخصية.",
-  effect:"عمق ميداني وإضاءة داخلية دافئة وحركة خلفية خفيفة."
- },
- {
-  title:"اللحظة المرحة",
-  action:"تظهر الشخصية وهي سعيدة بالوجبة، ترفع رأسها وتبتسم بحماس وتبدو مستعدة لطلب المزيد.",
-  camera:"لقطة متوسطة تقترب تدريجياً من الشخصية.",
-  effect:"تعبيرات وجه مرحة وتفاصيل حركة شعر طبيعية."
- },
- {
-  title:"طلب المزيد",
-  action:"تشير الشخصية بحماس إلى الوعاء وتطلب المزيد من الرامين. تظهر حركتها وتعبيراتها بشكل واضح.",
-  camera:"لقطة متوسطة مع تتبع حركة اليد ثم العودة إلى الوجه.",
-  effect:"إضاءة سينمائية دافئة وحركة سلسة في الخلفية."
- },
- {
-  title:"الخاتمة السينمائية",
-  action:"تنتهي اللقطة بمشهد واسع للشخصية داخل المطعم أمام وعاء الرامين. تبتسم بسعادة بينما تستمر أجواء المطعم بالحركة.",
-  camera:"ابتعاد تدريجي للكاميرا مع تثبيت التكوين الختامي.",
-  effect:"إضاءة ختامية متوازنة وبخار خفيف وتفاصيل خلفية واضحة."
- }
+ ["تأسيس المكان","تبدأ اللقطة بكشف المطعم والشخصية أمام المنضدة.","لقطة واسعة ثم اقتراب تدريجي.","إضاءة دافئة وبخار خفيف."],
+ ["ظهور الوجبة","يُقدَّم وعاء رامين ساخن أمام الشخصية.","اقتراب من الوعاء ثم الوجه.","بخار وانعكاسات ضوئية."],
+ ["ردة فعل الشخصية","تنظر الشخصية إلى الطعام بحماس وتبتسم.","لقطة قريبة على الوجه.","إضاءة ناعمة وتفاصيل العينين."],
+ ["الاستعداد","تمسك الشخصية عيدان الطعام وتستعد للأكل.","لقطة قريبة على اليدين.","حركة يدين طبيعية."],
+ ["رفع النودلز","ترفع الشخصية النودلز باستخدام عيدان الطعام.","تتبع النودلز نحو الوجه.","تفاصيل طعام وبخار."],
+ ["تناول الطعام","تبدأ الشخصية بتناول النودلز بحماس.","لقطة جانبية متحركة.","حركة شعر وملابس."],
+ ["الاستمتاع","تغلق الشخصية عينيها وتبتسم بعد التذوق.","لقطة قريبة على الوجه.","تعبيرات مرحة."],
+ ["استمرار الوجبة","تلتقط الشخصية كمية أخرى من الطعام.","حركة جانبية قصيرة.","بخار وتفاصيل واضحة."],
+ ["لقطة المطعم","تظهر أجواء المطعم والزبائن في الخلفية.","لقطة واسعة.","عمق ميداني."],
+ ["لحظة مرحة","ترفع الشخصية رأسها وتبتسم بسعادة.","اقتراب تدريجي.","تعبيرات وجه واضحة."],
+ ["طلب المزيد","تشير الشخصية بحماس إلى الوعاء.","تتبع حركة اليد.","إضاءة دافئة."],
+ ["الخاتمة","لقطة واسعة للشخصية داخل المطعم.","ابتعاد تدريجي للكاميرا.","تكوين سينمائي ختامي."]
 ];
 
-// تسلسل مشهد القتال
 const actionScene = [
- {
-  title:"تأسيس ساحة المواجهة",
-  action:"تظهر الشخصية داخل ساحة المواجهة. تكشف اللقطة المكان والعناصر المحيطة قبل بدء الحركة.",
-  camera:"لقطة واسعة تتقدم تدريجياً نحو الشخصية.",
-  effect:"غبار خفيف وإضاءة درامية."
- },
- {
-  title:"استعداد الشخصية",
-  action:"تتخذ الشخصية وضعية استعداد، وتثبت قدميها وتنظر بتركيز نحو اتجاه المواجهة.",
-  camera:"لقطة متوسطة مع اقتراب تدريجي.",
-  effect:"تحرك الملابس والشعر مع الرياح."
- },
- {
-  title:"لقطة العينين",
-  action:"تظهر عينا الشخصية وتعبيرات وجهها في لقطة قريبة تعكس التركيز والإصرار.",
-  camera:"لقطة قريبة جداً على الوجه والعينين.",
-  effect:"ظلال درامية وتباين سينمائي."
- },
- {
-  title:"بداية الحركة",
-  action:"تتحرك الشخصية بسرعة من مكانها وتبدأ تنفيذ حركتها الأساسية في المشهد.",
-  camera:"تتبع جانبي سريع للحركة.",
-  effect:"خطوط حركة وغبار متطاير."
- },
- {
-  title:"تطور المواجهة",
-  action:"تتفاعل الشخصية مع محيطها وتنفذ حركة متتابعة مع الحفاظ على وضوح وضعية الجسم.",
-  camera:"حركة تتبع ديناميكية حول الشخصية.",
-  effect:"مؤثرات بصرية متدرجة وحركة قوية."
- },
- {
-  title:"اللحظة الحاسمة",
-  action:"تصل الحركة إلى لحظة مؤثرة، وتظهر الشخصية في مركز التكوين بوضوح.",
-  camera:"انتقال سريع إلى زاوية بطولية.",
-  effect:"تأثيرات ضوئية قوية بأسلوب Sakuga."
- },
- {
-  title:"أثر الحركة",
-  action:"تظهر آثار الحركة على البيئة المحيطة، بينما تستعيد الشخصية توازنها.",
-  camera:"لقطة واسعة تكشف المكان والشخصية.",
-  effect:"غبار متحرك وجزيئات في الهواء."
- },
- {
-  title:"الخاتمة",
-  action:"تثبت الشخصية وقفتها النهائية، وتنتهي اللقطة بتكوين سينمائي واضح.",
-  camera:"تراجع بطيء مع تثبيت الصورة.",
-  effect:"إضاءة ختامية وتفاصيل واضحة."
- }
+ ["ساحة المواجهة","تظهر الشخصية داخل ساحة المواجهة.","لقطة واسعة تتقدم نحو الشخصية.","غبار وإضاءة درامية."],
+ ["الاستعداد","تتخذ الشخصية وضعية استعداد وتنظر بتركيز.","لقطة متوسطة.","تحرك الملابس والشعر."],
+ ["لقطة العينين","تظهر عينا الشخصية في لقطة قريبة.","لقطة قريبة جداً.","ظلال درامية."],
+ ["بداية الحركة","تتحرك الشخصية بسرعة من مكانها.","تتبع جانبي سريع.","خطوط حركة وغبار."],
+ ["تطور المواجهة","تنفذ الشخصية حركة متتابعة.","تتبع ديناميكي.","مؤثرات بصرية."],
+ ["اللحظة الحاسمة","تصل الحركة إلى لحظة مؤثرة.","زاوية بطولية.","تأثيرات Sakuga."],
+ ["أثر الحركة","تظهر آثار الحركة على البيئة.","لقطة واسعة.","غبار وجزيئات."],
+ ["الخاتمة","تثبت الشخصية وقفتها النهائية.","تراجع بطيء.","إضاءة ختامية."]
 ];
 
-// تسلسل المشهد العام
 const generalScene = [
- {
-  title:"تأسيس المشهد",
-  action:"تبدأ اللقطة بكشف المكان الذي تجري فيه الأحداث، وتظهر الشخصية داخل البيئة بصورة واضحة.",
-  camera:"لقطة واسعة مع تقدم بطيء نحو الشخصية.",
-  effect:"إضاءة سينمائية وتفاصيل بيئية."
- },
- {
-  title:"ظهور الشخصية",
-  action:"تظهر الشخصية بوضوح داخل المكان، مع الحفاظ على مظهرها وملابسها وملامحها.",
-  camera:"لقطة متوسطة تتقدم نحو الشخصية.",
-  effect:"إضاءة ناعمة وعمق ميداني."
- },
- {
-  title:"التفاعل مع البيئة",
-  action:"تتفاعل الشخصية مع العناصر المحيطة بحسب وصف المشهد، وتظهر حركات الجسم واليدين بصورة طبيعية.",
-  camera:"حركة تتبع جانبية.",
-  effect:"حركة بيئية طبيعية وتفاصيل دقيقة."
- },
- {
-  title:"التعبير",
-  action:"تنتقل اللقطة إلى تعبير وجه الشخصية وردة فعلها تجاه الحدث.",
-  camera:"لقطة قريبة على الوجه.",
-  effect:"ظلال ناعمة وتفاصيل العينين."
- },
- {
-  title:"تطور الحدث",
-  action:"يتطور الحدث الأساسي في المشهد، وتنفذ الشخصية الحركة التالية وفقاً لوصف السيناريو.",
-  camera:"تتبع ديناميكي للحركة.",
-  effect:"مؤثرات متناسبة مع طبيعة المكان والحدث."
- },
- {
-  title:"تفاصيل الحركة",
-  action:"تظهر تفاصيل حركة الشخصية والملابس والشعر والعناصر المحيطة بصورة مترابطة.",
-  camera:"حركة كاميرا قريبة تتبع الشخصية.",
-  effect:"تفاصيل حركة دقيقة وانسيابية."
- },
- {
-  title:"اللحظة الرئيسية",
-  action:"تصل الأحداث إلى لحظتها الرئيسية، وتبرز الشخصية داخل تكوين بصري سينمائي.",
-  camera:"زاوية سينمائية قوية مع اقتراب تدريجي.",
-  effect:"إضاءة درامية ومؤثرات بصرية متناسقة."
- },
- {
-  title:"ردة الفعل",
-  action:"تظهر ردة فعل الشخصية بعد الحدث، مع استمرار حركة البيئة المحيطة.",
-  camera:"لقطة متوسطة ثابتة نسبياً.",
-  effect:"حركة خلفية ناعمة."
- },
- {
-  title:"تغير أجواء المشهد",
-  action:"تتغير تفاصيل البيئة تدريجياً بما يتناسب مع تطور القصة، وتستمر الشخصية في التفاعل.",
-  camera:"لقطة واسعة متحركة.",
-  effect:"تغير تدريجي في الإضاءة والمؤثرات."
- },
- {
-  title:"الذروة البصرية",
-  action:"تصل اللقطة إلى أقوى لحظة بصرية في المشهد، مع إبقاء الشخصية واضحة ومركزية.",
-  camera:"حركة تتبع سريعة تنتهي بتكوين واضح.",
-  effect:"تأثيرات سينمائية قوية وتفاصيل Sakuga."
- },
- {
-  title:"الهدوء",
-  action:"تهدأ الحركة تدريجياً، وتستقر الشخصية بينما تستمر التفاصيل الصغيرة في البيئة.",
-  camera:"تراجع تدريجي للكاميرا.",
-  effect:"انخفاض تدريجي في شدة المؤثرات."
- },
- {
-  title:"الخاتمة السينمائية",
-  action:"تنتهي الأحداث بتكوين سينمائي يظهر الشخصية والمكان، مع لقطة ختامية واضحة.",
-  camera:"ابتعاد بطيء وتثبيت التكوين النهائي.",
-  effect:"إضاءة ختامية متوازنة."
- }
+ ["تأسيس المشهد","تظهر البيئة التي تجري فيها الأحداث.","لقطة واسعة.","إضاءة سينمائية."],
+ ["ظهور الشخصية","تظهر الشخصية بوضوح داخل المكان.","لقطة متوسطة.","إضاءة ناعمة."],
+ ["التفاعل مع البيئة","تتفاعل الشخصية مع العناصر المحيطة.","حركة تتبع جانبية.","تفاصيل بيئية."],
+ ["التعبير","تظهر ردة فعل الشخصية تجاه الحدث.","لقطة قريبة.","تفاصيل العينين."],
+ ["تطور الحدث","يتطور الحدث الأساسي في المشهد.","تتبع ديناميكي.","مؤثرات متناسبة."],
+ ["تفاصيل الحركة","تظهر حركة الجسم والملابس والشعر.","كاميرا قريبة.","حركة انسيابية."],
+ ["اللحظة الرئيسية","تصل الأحداث إلى لحظتها الرئيسية.","زاوية سينمائية.","إضاءة درامية."],
+ ["ردة الفعل","تظهر ردة فعل الشخصية بعد الحدث.","لقطة متوسطة.","حركة خلفية ناعمة."],
+ ["تغير الأجواء","تتغير تفاصيل البيئة تدريجياً.","لقطة واسعة.","تغير الإضاءة."],
+ ["الذروة البصرية","تصل اللقطة إلى أقوى لحظة بصرية.","تتبع سريع.","مؤثرات قوية."],
+ ["الهدوء","تهدأ الحركة تدريجياً.","تراجع تدريجي.","انخفاض المؤثرات."],
+ ["الخاتمة السينمائية","تنتهي الأحداث بتكوين سينمائي.","ابتعاد بطيء.","إضاءة ختامية."]
 ];
 
-// تحديد نوع المشهد
 function detectScene(story){
- const text = story.toLowerCase();
+ const t = story.toLowerCase();
 
- const foodWords =
-  /رامين|رامن|نودلز|طعام|يأكل|تاكل|تناول|يتناول|مطعم|وجبة|يشرب|يطبخ|ramen|noodles|eating|eat|restaurant|food|drinking/;
+ if(/رامين|رامن|نودلز|طعام|يأكل|تاكل|تناول|يتناول|مطعم|وجبة|يشرب|يطبخ|ramen|noodles|eating|eat|restaurant|food|drinking/.test(t))
+  return "food";
 
- const actionWords =
-  /قتال|يقاتل|معركة|هجوم|يضرب|يركض|نينجا|سيف|انفجار|يهاجم|يقاتلون|fight|battle|attack|combat|ninja/;
-
- if(foodWords.test(text)) return "food";
- if(actionWords.test(text)) return "action";
+ if(/قتال|يقاتل|معركة|هجوم|يضرب|يركض|نينجا|سيف|انفجار|يهاجم|fight|battle|attack|combat|ninja/.test(t))
+  return "action";
 
  return "general";
 }
 
-// اختيار الكاميرا
 function cameraDirection(templateCamera,selectedCamera){
- switch(selectedCamera){
-  case "Close-up":
-   return "Close-up: " + templateCamera;
-  case "Wide cinematic shot":
-   return "Wide cinematic shot: " + templateCamera;
-  case "Orbit camera":
-   return "Orbit camera: " + templateCamera;
-  default:
-   return "Dynamic tracking shot: " + templateCamera;
- }
+ return selectedCamera + ": " + templateCamera;
 }
 
-// إنشاء السيناريو
+// إنشاء اللقطات
 function buildShots(){
-
  const story = $("story").value.trim();
 
  if(!story){
@@ -530,68 +288,47 @@ function buildShots(){
   return;
  }
 
- const character =
-  $("character").value.trim() || "الشخصية الرئيسية";
-
- const anime =
-  $("anime").value.trim() || "عالم الأنمي";
-
+ const character = $("character").value.trim() || "الشخصية الرئيسية";
+ const anime = $("anime").value.trim() || "عالم الأنمي";
  const duration = Number($("duration").value);
  const count = Number($("shotCount").value);
  const eachDuration = duration / count;
-
  const selectedCamera = $("camera").value;
  const selectedStyle = $("style").value;
-
  const sceneType = detectScene(story);
 
- let selectedTemplates;
-
- if(sceneType === "food"){
-  selectedTemplates = foodScene;
- }
- else if(sceneType === "action"){
-  selectedTemplates = actionScene;
- }
- else{
-  selectedTemplates = generalScene;
- }
+ const templates = sceneType === "food" ? foodScene :
+                   sceneType === "action" ? actionScene :
+                   generalScene;
 
  generatedShots = [];
 
  for(let i=0;i<count;i++){
+  const index = count === 1 ? 0 :
+   Math.round(i * (templates.length-1) / (count-1));
 
-  const templateIndex = count === 1
-   ? 0
-   : Math.round(
-      i * (selectedTemplates.length - 1) / (count - 1)
-     );
-
-  const template = selectedTemplates[templateIndex];
-
-  const start = i * eachDuration;
-  const end = (i+1) * eachDuration;
+  const template = templates[index];
 
   const description =
-   template.action +
-   " الشخصية الرئيسية: " + character +
+   template[1] +
+   " الشخصية: " + character +
    ". الأنمي: " + anime +
-   ". وصف القصة الأصلي: " + story +
-   ". حافظ على استمرارية الشخصية وملابسها وملامحها ومكان الأحداث بين اللقطات.";
+   ". وصف القصة: " + story +
+   ". حافظ على استمرارية مظهر الشخصية وملابسها ومكان الأحداث.";
 
   generatedShots.push({
    number:i+1,
-   title:template.title,
-   start:Number(start.toFixed(2)),
-   end:Number(end.toFixed(2)),
+   title:template[0],
+   start:Number((i*eachDuration).toFixed(2)),
+   end:Number(((i+1)*eachDuration).toFixed(2)),
    duration:Number(eachDuration.toFixed(2)),
-   character:character,
-   anime:anime,
-   description:description,
-   camera:cameraDirection(template.camera,selectedCamera),
-   effects:template.effect,
+   character,
+   anime,
+   description,
+   camera:cameraDirection(template[2],selectedCamera),
+   effects:template[3],
    style:selectedStyle,
-   sceneType:sceneType,
+   sceneType,
    originalStory:story
   });
  }
@@ -601,34 +338,26 @@ function buildShots(){
 
 // عرض اللقطات
 function renderShots(){
-
  const container = $("shots");
  container.innerHTML = "";
 
  generatedShots.forEach(shot=>{
-
   const card = document.createElement("div");
   card.className = "shot";
 
   card.innerHTML =
    "<h3>🎬 اللقطة " + shot.number + ": " +
    safe(shot.title) + "</h3>" +
-
    "<small>من " + shot.start + " إلى " +
    shot.end + " ثانية · مدة اللقطة " +
    shot.duration + " ثانية</small>" +
-
    "<p><b>وصف الحركة:</b> " +
    safe(shot.description) + "</p>" +
-
    "<p><b>حركة الكاميرا:</b> " +
    safe(shot.camera) + "</p>" +
-
    "<p><b>المؤثرات:</b> " +
    safe(shot.effects) + "</p>" +
-
-   "<p><b>النمط:</b> " +
-   safe(shot.style) + "</p>";
+   "<p><b>النمط:</b> " + safe(shot.style) + "</p>";
 
   container.appendChild(card);
  });
@@ -637,20 +366,17 @@ function renderShots(){
   "<b>" + safe($("project").value) + "</b>" +
   "<br>الشخصية: " + safe($("character").value || "غير محددة") +
   "<br>الأنمي: " + safe($("anime").value || "غير محدد") +
-  "<br>المدة: " + $("duration").value + " ثانية" +
+  "<br>المدة المطلوبة: " + $("duration").value + " ثانية" +
   "<br>عدد اللقطات: " + generatedShots.length +
-  "<br>نوع المشهد: " +
-  safe(generatedShots[0]?.sceneType || "غير محدد") +
+  "<br>نوع المشهد: " + safe(generatedShots[0]?.sceneType || "غير محدد") +
   "<br>النمط: " + safe($("style").value) +
   "<br>الكاميرا: " + safe($("camera").value) +
   "<hr>" + safe($("story").value) +
-  "<br><small>تم إنشاء أوصاف سينمائية محلياً. لم يتم توليد فيديو فعلي.</small>";
+  "<br><small>تم تجهيز أوصاف اللقطات محلياً.</small>";
 }
 
-// زر إنشاء اللقطات
 $("generateShots").onclick = buildShots;
 
-// تجهيز وصف المشروع
 $("prepare").onclick = ()=>{
  if(generatedShots.length === 0){
   buildShots();
@@ -670,16 +396,15 @@ function getProjectData(){
   camera:$("camera").value,
   duration:$("duration").value,
   shotCount:$("shotCount").value,
-  referenceFileName:referenceFileName,
+  referenceFileName,
   shots:generatedShots,
-  generator:"Dark Studio Scene-Aware Local Generator",
+  generator:"Dark Studio Scene-Aware Generator",
   generatedAt:new Date().toISOString()
  };
 }
 
 // حفظ المشروع
 $("save").onclick = ()=>{
-
  if(!$("story").value.trim()){
   alert("اكتب وصف المشهد قبل الحفظ");
   return;
@@ -691,21 +416,15 @@ $("save").onclick = ()=>{
  }
 
  try{
-  localStorage.setItem(
-   "darkStudioDraft",
-   JSON.stringify(getProjectData())
-  );
-
+  localStorage.setItem("darkStudioDraft",JSON.stringify(getProjectData()));
   alert("تم حفظ المشروع على هذا الجهاز");
- }
- catch(e){
+ }catch(e){
   alert("تعذر الحفظ في المتصفح");
  }
 };
 
 // تصدير JSON
 $("export").onclick = ()=>{
-
  if(!$("story").value.trim()){
   alert("اكتب وصف المشهد أولاً");
   return;
@@ -716,31 +435,24 @@ $("export").onclick = ()=>{
   if(generatedShots.length === 0) return;
  }
 
- const data = getProjectData();
-
  const blob = new Blob(
-  [JSON.stringify(data,null,2)],
+  [JSON.stringify(getProjectData(),null,2)],
   {type:"application/json"}
  );
 
  const url = URL.createObjectURL(blob);
  const link = document.createElement("a");
-
  link.href = url;
  link.download = "dark-studio-project.json";
-
  document.body.appendChild(link);
  link.click();
  link.remove();
-
  setTimeout(()=>URL.revokeObjectURL(url),1000);
 };
 
-// استعادة المشروع المحفوظ
+// استعادة المشروع
 window.addEventListener("load",()=>{
-
  try{
-
   const saved = localStorage.getItem("darkStudioDraft");
   if(!saved) return;
 
@@ -758,18 +470,137 @@ window.addEventListener("load",()=>{
   generatedShots = Array.isArray(p.shots) ? p.shots : [];
   referenceFileName = p.referenceFileName || "";
 
-  if(generatedShots.length > 0){
-   renderShots();
-  }
-
- }
- catch(e){
+  if(generatedShots.length) renderShots();
+ }catch(e){
   console.log("تعذر استعادة المشروع");
  }
-
 });
 
-</script>
+// ==================================
+// ربط محرك الفيديو في Google Colab
+// ==================================
 
+$("generateVideo").onclick = async ()=>{
+ if(!$("story").value.trim()){
+  alert("اكتب وصف المشهد أولاً");
+  return;
+ }
+
+ if(generatedShots.length === 0){
+  buildShots();
+  if(generatedShots.length === 0) return;
+ }
+
+ const apiURL = prompt(
+  "أدخل رابط Cloudflare الحالي لمحرك Dark Studio:"
+ );
+
+ if(!apiURL) return;
+
+ let parsedURL;
+
+ try{
+  parsedURL = new URL(apiURL.trim());
+
+  if(parsedURL.protocol !== "https:"){
+   alert("يجب إدخال رابط HTTPS.");
+   return;
+  }
+ }catch(e){
+  alert("الرابط غير صحيح.");
+  return;
+ }
+
+ const token = prompt(
+  "أدخل مفتاح الاتصال الحالي من Google Colab:"
+ );
+
+ if(!token) return;
+
+ const button = $("generateVideo");
+ const status = $("videoStatus");
+ const resultBox = $("videoResult");
+
+ button.disabled = true;
+ status.textContent = "⏳ جاري الاتصال بمحرك الفيديو...";
+ resultBox.innerHTML = "";
+
+ try{
+  const shotDescriptions = generatedShots.map(shot=>
+   shot.number + ". " + shot.title + ": " +
+   shot.description + " " +
+   shot.camera + " " + shot.effects
+  ).join("\n");
+
+  let promptText =
+   "Create a cinematic anime video. " +
+   "Character: " + $("character").value + ". " +
+   "Anime: " + $("anime").value + ". " +
+   "Style: " + $("style").value + ". " +
+   "Camera: " + $("camera").value + ". " +
+   "Story: " + $("story").value + ". " +
+   "Shot plan: " + shotDescriptions;
+
+  // الخادم الحالي يقبل 1000 حرف كحد أقصى
+  promptText = promptText.slice(0,1000);
+
+  status.textContent = "⏳ يتم الآن توليد المقطع. قد يستغرق ذلك عدة دقائق...";
+
+  const response = await fetch(
+   parsedURL.origin + "/generate",
+   {
+    method:"POST",
+    headers:{
+     "Content-Type":"application/json",
+     "Authorization":"Bearer " + token
+    },
+    body:JSON.stringify({prompt:promptText})
+   }
+  );
+
+  if(!response.ok){
+   const errorText = await response.text();
+   throw new Error(
+    "استجابة المحرك: " + response.status +
+    " — " + errorText.slice(0,400)
+   );
+  }
+
+  const videoBlob = await response.blob();
+
+  if(!videoBlob.size){
+   throw new Error("استلم الموقع ملف فيديو فارغاً.");
+  }
+
+  if(generatedVideoURL){
+   URL.revokeObjectURL(generatedVideoURL);
+  }
+
+  generatedVideoURL = URL.createObjectURL(videoBlob);
+
+  const video = document.createElement("video");
+  video.src = generatedVideoURL;
+  video.controls = true;
+  video.playsInline = true;
+  video.preload = "metadata";
+
+  const download = document.createElement("a");
+  download.href = generatedVideoURL;
+  download.download = "dark-studio-video.mp4";
+  download.textContent = "⬇ حفظ الفيديو على الجهاز";
+
+  resultBox.appendChild(video);
+  resultBox.appendChild(download);
+
+  status.textContent = "✅ تم توليد الفيديو واستلامه بنجاح.";
+
+ }catch(error){
+  status.textContent = "❌ " + error.message;
+ }finally{
+  button.disabled = false;
+ }
+};
+
+</script>
 </body>
 </html>
