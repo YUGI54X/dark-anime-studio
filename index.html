@@ -5,98 +5,290 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#020817">
 <title>Dark Studio — Anime AI Studio</title>
+
 <style>
-:root{color-scheme:dark;--blue:#00bfff;--bg:#020817}
+:root{
+ color-scheme:dark;
+ --blue:#00bfff;
+ --bg:#020817;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:#f4faff;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
-header{height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;background:#030b1beF;border-bottom:1px solid #0878bb;position:sticky;top:0;z-index:3}
-.logo{font-size:23px;font-weight:900;font-style:italic}.logo span{color:#00caff}
-nav{display:flex;gap:18px}nav a{color:#e8f7ff;text-decoration:none;font-size:13px}
+body{
+ margin:0;
+ background:var(--bg);
+ color:#f4faff;
+ font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+}
+header{
+ height:58px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:0 18px;
+ background:#030b1bef;
+ border-bottom:1px solid #0878bb;
+ position:sticky;
+ top:0;
+ z-index:3;
+}
+.logo{
+ font-size:23px;
+ font-weight:900;
+ font-style:italic;
+}
+.logo span{color:#00caff}
+nav{display:flex;gap:18px}
+nav a{
+ color:#e8f7ff;
+ text-decoration:none;
+ font-size:13px;
+}
 main{max-width:1600px;margin:auto}
-.hero-image{display:block;width:100%;height:auto}
-.tools{padding:18px;display:grid;grid-template-columns:1.25fr .75fr;gap:16px}
-.panel{background:linear-gradient(145deg,#0a1b32,#050d1b);border:1px solid #1268a9;border-radius:15px;padding:16px;box-shadow:0 0 24px #007bff18}
-h2{font-size:19px;color:#5bdfff;margin:0 0 14px}
-label{display:block;margin:12px 0 6px;color:#b9d7ee;font-size:13px}
-input,textarea,select{width:100%;padding:12px;border-radius:10px;border:1px solid #1a5a88;background:#030d1b;color:white;font:inherit}
-textarea{min-height:120px;resize:vertical}
-button{margin-top:12px;padding:12px 18px;border:1px solid #00baff;border-radius:10px;background:linear-gradient(110deg,#0079e8,#00baff);color:white;font-weight:800}
+.hero-image{
+ display:block;
+ width:100%;
+ height:auto;
+}
+.tools{
+ padding:18px;
+ display:grid;
+ grid-template-columns:1.25fr .75fr;
+ gap:16px;
+}
+.panel{
+ background:linear-gradient(145deg,#0a1b32,#050d1b);
+ border:1px solid #1268a9;
+ border-radius:15px;
+ padding:16px;
+ box-shadow:0 0 24px #007bff18;
+}
+h2{
+ font-size:19px;
+ color:#5bdfff;
+ margin:0 0 14px;
+}
+label{
+ display:block;
+ margin:12px 0 6px;
+ color:#b9d7ee;
+ font-size:13px;
+}
+input,textarea,select{
+ width:100%;
+ padding:12px;
+ border-radius:10px;
+ border:1px solid #1a5a88;
+ background:#030d1b;
+ color:white;
+ font:inherit;
+}
+textarea{
+ min-height:120px;
+ resize:vertical;
+}
+button{
+ margin-top:12px;
+ padding:12px 18px;
+ border:1px solid #00baff;
+ border-radius:10px;
+ background:linear-gradient(110deg,#0079e8,#00baff);
+ color:white;
+ font-weight:800;
+}
 .secondary{background:#07182d}
-#preview{padding:12px;border:1px dashed #1679b7;border-radius:10px;color:#b8eaff;min-height:110px;line-height:1.7}
+#preview{
+ padding:12px;
+ border:1px dashed #1679b7;
+ border-radius:10px;
+ color:#b8eaff;
+ min-height:110px;
+ line-height:1.7;
+}
+#preview img,#referencePreview img{
+ display:block;
+ width:100%;
+ max-width:250px;
+ margin-top:12px;
+ border-radius:12px;
+}
 small{color:#8faec7}
-footer{text-align:center;padding:20px;color:#7594af;font-size:12px}
-@media(max-width:720px){header{height:54px;padding:0 10px}.logo{font-size:18px}nav{gap:9px}nav a{font-size:11px}.tools{grid-template-columns:1fr;padding:10px}.panel{padding:13px}}
+footer{
+ text-align:center;
+ padding:20px;
+ color:#7594af;
+ font-size:12px;
+}
+@media(max-width:720px){
+ header{height:54px;padding:0 10px}
+ .logo{font-size:18px}
+ nav{gap:9px}
+ nav a{font-size:11px}
+ .tools{grid-template-columns:1fr;padding:10px}
+ .panel{padding:13px}
+}
 </style>
 </head>
+
 <body>
+
 <header>
  <div class="logo">🎬 Dark <span>Studio</span></div>
- <nav><a href="#home">الرئيسية</a><a href="#editor">محرر السيناريو</a></nav>
+ <nav>
+  <a href="#home">الرئيسية</a>
+  <a href="#editor">محرر السيناريو</a>
+ </nav>
 </header>
+
 <main id="home">
- <<img class="hero-image" src="./IMG-20261229-WA0001.jpg" alt="Dark Studio">
+
+ <img
+  class="hero-image"
+  src="./IMG-20261229-WA0001.jpg"
+  alt="Dark Studio"
+ >
+
+ <section class="tools" id="editor">
+
   <div class="panel">
    <h2>✎ محرر السيناريو</h2>
+
    <label for="project">اسم المشروع</label>
    <input id="project" value="مشهد أنمي جديد">
+
    <label for="story">وصف المشهد</label>
-   <textarea id="story" placeholder="اكتب وصف المشهد والحركة والإضاءة..."></textarea>
+   <textarea
+    id="story"
+    placeholder="اكتب وصف المشهد والحركة والإضاءة..."
+   ></textarea>
+
    <label for="reference">صورة مرجعية للشخصية</label>
-<input id="reference" type="file" accept="image/*">
-<div id="referencePreview"></div>
+   <input id="reference" type="file" accept="image/*">
+   <div id="referencePreview"></div>
+
    <label for="style">نمط الأنمي</label>
-   <select id="style"><option>Impact Sakuga</option><option>Cinematic Anime</option><option>Dark Fantasy</option><option>Shonen Action</option></select>
+   <select id="style">
+    <option>Impact Sakuga</option>
+    <option>Cinematic Anime</option>
+    <option>Dark Fantasy</option>
+    <option>Shonen Action</option>
+   </select>
+
    <label for="camera">حركة الكاميرا</label>
-   <select id="camera"><option>Dynamic tracking shot</option><option>Close-up</option><option>Wide cinematic shot</option><option>Orbit camera</option></select>
+   <select id="camera">
+    <option>Dynamic tracking shot</option>
+    <option>Close-up</option>
+    <option>Wide cinematic shot</option>
+    <option>Orbit camera</option>
+   </select>
+
    <button id="prepare">تجهيز وصف المشهد</button>
-   <button class="secondary" id="save">حفظ المشروع على هذا الجهاز</button>
-   <p><small>هذه واجهة أولية: تجهيز الوصف والحفظ يعملان محلياً. توليد الصور والفيديو يحتاج ربط محرك ذكاء اصطناعي في مرحلة لاحقة.</small></p>
+   <button class="secondary" id="save">
+    حفظ المشروع على هذا الجهاز
+   </button>
+
+   <p>
+    <small>
+     هذه واجهة أولية: تجهيز الوصف والحفظ يعملان محلياً.
+     توليد الصور والفيديو يحتاج ربط محرك ذكاء اصطناعي في مرحلة لاحقة.
+    </small>
+   </p>
   </div>
+
   <div class="panel">
    <h2>◈ معاينة إعدادات المشهد</h2>
-   <div id="preview">اكتب وصف المشهد ثم اضغط «تجهيز وصف المشهد».</div>
+   <div id="preview">
+    اكتب وصف المشهد ثم اضغط «تجهيز وصف المشهد».
+   </div>
   </div>
+
  </section>
 </main>
-<footer>DARK STUDIO · YOUR VISION, YOUR WORLD</footer>
+
+<footer>
+ DARK STUDIO · YOUR VISION, YOUR WORLD
+</footer>
+
 <script>
- const reference = document.getElementById("reference");
+const reference = document.getElementById("reference");
 const referencePreview = document.getElementById("referencePreview");
 
-reference.addEventListener("change", () => {
-  const file = reference.files[0];
-  if (!file) return;
+const $ = id => document.getElementById(id);
 
-  referencePreview.innerHTML = "";
-  const img = document.createElement("img");
-  img.src = URL.createObjectURL(file);
-  img.style.width = "100%";
-  img.style.maxWidth = "250px";
-  img.style.borderRadius = "12px";
-  referencePreview.appendChild(img);
+function safe(s){
+ return String(s).replace(/[&<>"']/g,c=>({
+  '&':'&amp;',
+  '<':'&lt;',
+  '>':'&gt;',
+  '"':'&quot;',
+  "'":'&#39;'
+ }[c]));
+}
+
+// معاينة الصورة المرجعية
+reference.addEventListener("change",()=>{
+ const file = reference.files[0];
+
+ referencePreview.innerHTML = "";
+ if(!file) return;
+
+ const img = document.createElement("img");
+ img.src = URL.createObjectURL(file);
+ img.alt = "الصورة المرجعية";
+ referencePreview.appendChild(img);
 });
-const $=id=>document.getElementById(id);
-function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-$('prepare').onclick=()=>{
- const story=$('story').value.trim();
- if(!story){alert('اكتب وصف المشهد أولاً');return;}
+
+// تجهيز المشهد
+$("prepare").onclick=()=>{
+ const story = $("story").value.trim();
+
+ if(!story){
+  alert("اكتب وصف المشهد أولاً");
+  return;
+ }
+
+ $("preview").innerHTML =
+  '<b>'+safe($("project").value)+'</b>'+
+  '<br>النمط: '+safe($("style").value)+
+  '<br>الكاميرا: '+safe($("camera").value)+
+  '<hr>'+safe(story)+
+  '<br><small>تم تجهيز الوصف. لم يتم توليد فيديو بعد.</small>';
+
+ // إظهار الصورة المرجعية داخل المعاينة
  const selectedImage = reference.files[0];
-if (selectedImage) {
+
+ if(selectedImage){
   const img = document.createElement("img");
   img.src = URL.createObjectURL(selectedImage);
-  img.style.width = "100%";
-  img.style.maxWidth = "250px";
-  img.style.borderRadius = "12px";
+  img.alt = "الصورة المرجعية للمشهد";
   $("preview").appendChild(img);
-}
- $('preview').innerHTML='<b>'+safe($('project').value)+'</b><br>النمط: '+safe($('style').value)+'<br>الكاميرا: '+safe($('camera').value)+'<hr>'+safe(story)+'<br><small>تم تجهيز الوصف. لم يتم توليد فيديو بعد.</small>';
+ }
 };
-$('save').onclick=()=>{
- const story=$('story').value.trim();if(!story){alert('اكتب وصف المشهد قبل الحفظ');return;}
- const p={name:$('project').value,story,style:$('style').value,camera:$('camera').value};
- try{localStorage.setItem('darkStudioDraft',JSON.stringify(p));alert('تم حفظ المشروع على هذا الجهاز');}
- catch(e){alert('تعذر الحفظ في المتصفح');}
+
+// حفظ المشروع
+$("save").onclick=()=>{
+ const story = $("story").value.trim();
+
+ if(!story){
+  alert("اكتب وصف المشهد قبل الحفظ");
+  return;
+ }
+
+ const p = {
+  name:$("project").value,
+  story,
+  style:$("style").value,
+  camera:$("camera").value
+ };
+
+ try{
+  localStorage.setItem("darkStudioDraft",JSON.stringify(p));
+  alert("تم حفظ المشروع على هذا الجهاز");
+ }
+ catch(e){
+  alert("تعذر الحفظ في المتصفح");
+ }
 };
 </script>
+
 </body>
 </html>
