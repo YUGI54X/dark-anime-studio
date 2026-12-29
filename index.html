@@ -1,4 +1,3 @@
-```html
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
@@ -104,7 +103,7 @@ button{
  border-radius:10px;
  color:#b8eaff;
  min-height:110px;
- line-height:1.9;
+ line-height:1.8;
  overflow-wrap:anywhere;
 }
 #preview img,#referencePreview img{
@@ -114,21 +113,31 @@ button{
  margin-top:12px;
  border-radius:12px;
 }
+#shots{
+ display:grid;
+ gap:12px;
+ margin-top:15px;
+}
+.shot{
+ padding:13px;
+ border:1px solid #1268a9;
+ border-radius:12px;
+ background:#06152a;
+ line-height:1.8;
+}
+.shot h3{
+ color:#5bdfff;
+ margin:0 0 7px;
+ font-size:15px;
+}
+.shot p{margin:5px 0;color:#d8eafa}
+.shot small{color:#80bde2}
 small{color:#8faec7}
 footer{
  text-align:center;
  padding:20px;
  color:#7594af;
  font-size:12px;
-}
-.status{
- margin-top:12px;
- padding:12px;
- border-radius:10px;
- background:#07182d;
- color:#8de5ff;
- font-size:13px;
- line-height:1.8;
 }
 @media(max-width:720px){
  header{height:54px;padding:0 10px}
@@ -171,13 +180,11 @@ footer{
    <input id="character" placeholder="مثال: Naruto">
 
    <label for="anime">اسم الأنمي</label>
-   <input id="anime" placeholder="مثال: Naruto Shippuden">
+   <input id="anime" placeholder="مثال: Naruto">
 
    <label for="story">وصف المشهد</label>
-   <textarea
-    id="story"
-    placeholder="اكتب وصف المشهد والحركة والإضاءة والحوار..."
-   ></textarea>
+   <textarea id="story"
+    placeholder="اكتب وصف المشهد والحركة والإضاءة..."></textarea>
 
    <label for="reference">صورة مرجعية للشخصية</label>
    <input id="reference" type="file" accept="image/*">
@@ -206,31 +213,22 @@ footer{
     <option value="60">60 ثانية</option>
    </select>
 
-   <label for="shots">عدد اللقطات</label>
-   <select id="shots">
+   <label for="shotCount">عدد اللقطات</label>
+   <select id="shotCount">
     <option value="6">6 لقطات</option>
     <option value="8" selected>8 لقطات</option>
     <option value="12">12 لقطة</option>
    </select>
 
-   <button id="prepare">تجهيز وصف المشهد</button>
-
-   <button class="secondary" id="export">
-    تصدير إعدادات المشروع JSON
-   </button>
-
-   <button class="secondary" id="save">
-    حفظ المشروع على هذا الجهاز
-   </button>
-
-   <div class="status" id="status">
-    جاهز لتجهيز مشروعك.
-   </div>
+   <button id="generateShots">إنشاء اللقطات تلقائياً</button>
+   <button id="prepare" class="secondary">تجهيز وصف المشروع</button>
+   <button id="save" class="secondary">حفظ المشروع على هذا الجهاز</button>
+   <button id="export" class="secondary">تصدير ملف JSON</button>
 
    <p>
     <small>
-     هذه النسخة تجهز السيناريو واللقطات وتصدر إعدادات المشروع.
-     توليد الفيديو يحتاج ربط محرك ذكاء اصطناعي بخادم خارجي.
+     مولّد اللقطات يعمل محلياً باستخدام قوالب تلقائية.
+     توليد الصور والفيديو يحتاج ربط محرك ذكاء اصطناعي في مرحلة لاحقة.
     </small>
    </p>
   </div>
@@ -238,8 +236,9 @@ footer{
   <div class="panel">
    <h2>◈ معاينة إعدادات المشهد</h2>
    <div id="preview">
-    اكتب وصف المشهد ثم اضغط «تجهيز وصف المشهد».
+    اكتب وصف المشهد ثم اضغط «إنشاء اللقطات تلقائياً».
    </div>
+   <div id="shots"></div>
   </div>
 
  </section>
@@ -252,11 +251,8 @@ footer{
 <script>
 const $ = id => document.getElementById(id);
 
-const reference = $("reference");
-const referencePreview = $("referencePreview");
-
-let currentProject = null;
-let referenceURL = null;
+let generatedShots = [];
+let referenceFileName = "";
 
 function safe(s){
  return String(s).replace(/[&<>"']/g,c=>({
@@ -269,204 +265,251 @@ function safe(s){
 }
 
 // معاينة الصورة المرجعية
-reference.addEventListener("change",()=>{
- const file = reference.files[0];
-
- referencePreview.innerHTML = "";
-
- if(referenceURL){
-  URL.revokeObjectURL(referenceURL);
-  referenceURL = null;
- }
+$("reference").addEventListener("change",()=>{
+ const file = $("reference").files[0];
+ $("referencePreview").innerHTML = "";
 
  if(!file) return;
 
- if(!file.type.startsWith("image/")){
-  alert("يرجى اختيار صورة صحيحة");
-  reference.value = "";
-  return;
- }
-
- referenceURL = URL.createObjectURL(file);
+ referenceFileName = file.name;
 
  const img = document.createElement("img");
- img.src = referenceURL;
+ img.src = URL.createObjectURL(file);
  img.alt = "الصورة المرجعية";
- referencePreview.appendChild(img);
+ $("referencePreview").appendChild(img);
 });
 
-// إنشاء إعدادات المشروع
-function buildProject(){
+// قوالب بناء اللقطات
+const shotTemplates = [
+ {
+  name:"المشهد الافتتاحي",
+  camera:"لقطة واسعة تكشف المكان والبيئة المحيطة.",
+  action:"تظهر الشخصية في بداية المشهد وسط أجواء سينمائية."
+ },
+ {
+  name:"ظهور الشخصية",
+  camera:"الكاميرا تقترب تدريجياً من الشخصية.",
+  action:"تظهر ملامح الشخصية بوضوح مع حركة خفيفة للشعر والملابس."
+ },
+ {
+  name:"لقطة تعبيرية",
+  camera:"لقطة قريبة جداً على الوجه والعينين.",
+  action:"تعبير الشخصية يتغير ليعكس التوتر والتركيز."
+ },
+ {
+  name:"تصاعد الحدث",
+  camera:"حركة كاميرا تتبع الشخصية من الجانب.",
+  action:"تبدأ الحركة بالتصاعد وتتحرك البيئة المحيطة."
+ },
+ {
+  name:"لحظة الحركة",
+  camera:"لقطة ديناميكية سريعة مع حركة تتبع.",
+  action:"تقوم الشخصية بحركة قوية تتناسب مع وصف المشهد."
+ },
+ {
+  name:"لقطة التأثير",
+  camera:"الكاميرا تدور حول الشخصية ببطء.",
+  action:"تظهر مؤثرات بصرية وإضاءة درامية حول الشخصية."
+ },
+ {
+  name:"ذروة المشهد",
+  camera:"لقطة واسعة سينمائية ثم اقتراب سريع.",
+  action:"تصل الأحداث إلى ذروتها وتظهر قوة اللحظة."
+ },
+ {
+  name:"الخاتمة",
+  camera:"الكاميرا تبتعد تدريجياً.",
+  action:"تنتهي اللقطة بصورة سينمائية ثابتة للشخصية."
+ }
+];
 
+function buildShots(){
  const story = $("story").value.trim();
 
  if(!story){
   alert("اكتب وصف المشهد أولاً");
-  return null;
+  return;
  }
 
+ const character = $("character").value.trim() || "الشخصية الرئيسية";
+ const anime = $("anime").value.trim() || "عالم الأنمي";
  const duration = Number($("duration").value);
- const shotsCount = Number($("shots").value);
- const shotDuration = duration / shotsCount;
+ const count = Number($("shotCount").value);
+ const eachDuration = duration / count;
 
- const shots = [];
+ generatedShots = [];
 
- for(let i=0;i<shotsCount;i++){
-  shots.push({
-   shot: i+1,
-   start: Math.round(i*shotDuration*100)/100,
-   end: Math.round((i+1)*shotDuration*100)/100,
-   duration: Math.round(shotDuration*100)/100,
-   description: "لقطة "+(i+1)+" - يتم تحديد تفاصيلها عند تجهيز السيناريو"
+ for(let i=0;i<count;i++){
+  const template = shotTemplates[i % shotTemplates.length];
+
+  const start = i * eachDuration;
+  const end = (i+1) * eachDuration;
+
+  generatedShots.push({
+   number:i+1,
+   title:template.name,
+   start:Number(start.toFixed(2)),
+   end:Number(end.toFixed(2)),
+   duration:Number(eachDuration.toFixed(2)),
+   character:character,
+   anime:anime,
+   description:
+    template.action +
+    " الشخصية: " + character +
+    ". وصف المشهد الأساسي: " + story,
+   camera:template.camera,
+   style:$("style").value
   });
  }
 
+ renderShots();
+}
+
+function renderShots(){
+ const container = $("shots");
+ container.innerHTML = "";
+
+ generatedShots.forEach(shot=>{
+  const card = document.createElement("div");
+  card.className = "shot";
+
+  card.innerHTML =
+   "<h3>اللقطة " + shot.number + ": " +
+   safe(shot.title) + "</h3>" +
+   "<small>من " + shot.start + " إلى " +
+   shot.end + " ثانية · مدة اللقطة " +
+   shot.duration + " ثانية</small>" +
+   "<p><b>الوصف:</b> " +
+   safe(shot.description) + "</p>" +
+   "<p><b>الكاميرا:</b> " +
+   safe(shot.camera) + "</p>" +
+   "<p><b>النمط:</b> " +
+   safe(shot.style) + "</p>";
+
+  container.appendChild(card);
+ });
+
+ $("preview").innerHTML =
+  "<b>" + safe($("project").value) + "</b>" +
+  "<br>الشخصية: " + safe($("character").value || "غير محددة") +
+  "<br>الأنمي: " + safe($("anime").value || "غير محدد") +
+  "<br>المدة: " + $("duration").value + " ثانية" +
+  "<br>عدد اللقطات: " + generatedShots.length +
+  "<br>النمط: " + safe($("style").value) +
+  "<br>الكاميرا: " + safe($("camera").value) +
+  "<hr>" + safe($("story").value) +
+  "<br><small>تم إنشاء أوصاف اللقطات محلياً. لم يتم توليد فيديو.</small>";
+}
+
+// زر إنشاء اللقطات
+$("generateShots").onclick = buildShots;
+
+// تجهيز وصف المشروع
+$("prepare").onclick = ()=>{
+ if(generatedShots.length === 0){
+  buildShots();
+  return;
+ }
+ renderShots();
+};
+
+// بيانات المشروع
+function getProjectData(){
  return {
-  project: $("project").value.trim(),
-  character: $("character").value.trim(),
-  anime: $("anime").value.trim(),
-  story: story,
-  style: $("style").value,
-  camera: $("camera").value,
-  duration: duration,
-  shotsCount: shotsCount,
-  shots: shots,
-  referenceImage: reference.files[0]
-   ? reference.files[0].name
-   : null,
-  videoStatus: "not_generated",
-  createdAt: new Date().toISOString()
+  name:$("project").value,
+  character:$("character").value,
+  anime:$("anime").value,
+  story:$("story").value,
+  style:$("style").value,
+  camera:$("camera").value,
+  duration:$("duration").value,
+  shotCount:$("shotCount").value,
+  referenceFileName:referenceFileName,
+  shots:generatedShots
  };
 }
 
-// تجهيز المشهد
-$("prepare").onclick=()=>{
-
- const p = buildProject();
-
- if(!p) return;
-
- currentProject = p;
-
- $("preview").innerHTML =
-  '<b>🎬 '+safe(p.project)+'</b>'+
-  '<br>الشخصية: '+safe(p.character || "غير محددة")+
-  '<br>الأنمي: '+safe(p.anime || "غير محدد")+
-  '<br>النمط: '+safe(p.style)+
-  '<br>الكاميرا: '+safe(p.camera)+
-  '<br>المدة: '+p.duration+' ثانية'+
-  '<br>عدد اللقطات: '+p.shotsCount+
-  '<hr>'+
-  '<b>وصف المشهد:</b><br>'+safe(p.story)+
-  '<hr>'+
-  '<b>تقسيم اللقطات:</b>';
-
- p.shots.forEach(shot=>{
-  $("preview").innerHTML +=
-   '<br>اللقطة '+shot.shot+
-   ' ('+shot.start+' - '+shot.end+' ثانية)';
- });
-
- if(reference.files[0]){
-  const img = document.createElement("img");
-  img.src = referenceURL;
-  img.alt = "الصورة المرجعية للمشهد";
-  $("preview").appendChild(img);
+// حفظ المشروع
+$("save").onclick = ()=>{
+ if(!$("story").value.trim()){
+  alert("اكتب وصف المشهد قبل الحفظ");
+  return;
  }
 
- $("status").textContent =
-  "تم تجهيز إعدادات المشروع بنجاح. لم يتم توليد فيديو بعد.";
+ if(generatedShots.length === 0){
+  buildShots();
+  if(generatedShots.length === 0) return;
+ }
+
+ try{
+  localStorage.setItem(
+   "darkStudioDraft",
+   JSON.stringify(getProjectData())
+  );
+  alert("تم حفظ المشروع على هذا الجهاز");
+ }
+ catch(e){
+  alert("تعذر الحفظ في المتصفح");
+ }
 };
 
-// تصدير ملف JSON
-$("export").onclick=()=>{
+// تصدير JSON
+$("export").onclick = ()=>{
+ if(!$("story").value.trim()){
+  alert("اكتب وصف المشهد أولاً");
+  return;
+ }
 
- const p = currentProject || buildProject();
+ if(generatedShots.length === 0){
+  buildShots();
+  if(generatedShots.length === 0) return;
+ }
 
- if(!p) return;
-
- currentProject = p;
-
- const data = JSON.stringify(p,null,2);
-
+ const data = getProjectData();
  const blob = new Blob(
-  [data],
+  [JSON.stringify(data,null,2)],
   {type:"application/json"}
  );
 
  const url = URL.createObjectURL(blob);
+ const link = document.createElement("a");
 
- const a = document.createElement("a");
- a.href = url;
- a.download = "dark-studio-project.json";
- a.click();
+ link.href = url;
+ link.download = "dark-studio-project.json";
+ link.click();
 
  URL.revokeObjectURL(url);
-
- $("status").textContent =
-  "تم تصدير إعدادات المشروع بصيغة JSON. الصورة المرجعية غير مضمّنة في الملف.";
-};
-
-// حفظ المشروع محلياً
-$("save").onclick=()=>{
-
- const p = currentProject || buildProject();
-
- if(!p) return;
-
- currentProject = p;
-
- try{
-
-  localStorage.setItem(
-   "darkStudioDraft",
-   JSON.stringify(p)
-  );
-
-  $("status").textContent =
-   "تم حفظ المشروع على هذا الجهاز بنجاح.";
-
-  alert("تم حفظ المشروع على هذا الجهاز");
-
- }catch(e){
-
-  alert("تعذر الحفظ في المتصفح");
-
- }
 };
 
 // استعادة المشروع المحفوظ
 window.addEventListener("load",()=>{
-
  try{
-
   const saved = localStorage.getItem("darkStudioDraft");
-
   if(!saved) return;
 
   const p = JSON.parse(saved);
 
-  $("project").value = p.project || "";
+  $("project").value = p.name || "مشهد أنمي جديد";
   $("character").value = p.character || "";
   $("anime").value = p.anime || "";
   $("story").value = p.story || "";
   $("style").value = p.style || "Impact Sakuga";
   $("camera").value = p.camera || "Dynamic tracking shot";
-  $("duration").value = String(p.duration || 30);
-  $("shots").value = String(p.shotsCount || 8);
+  $("duration").value = p.duration || "30";
+  $("shotCount").value = p.shotCount || "8";
 
-  $("status").textContent =
-   "تم العثور على مشروع محفوظ سابقاً. يمكنك متابعة تعديله.";
+  generatedShots = Array.isArray(p.shots) ? p.shots : [];
+  referenceFileName = p.referenceFileName || "";
 
- }catch(e){
-
+  if(generatedShots.length > 0){
+   renderShots();
+  }
+ }
+ catch(e){
   console.log("تعذر استعادة المشروع");
-
  }
 });
-
 </script>
 
 </body>
 </html>
-```
