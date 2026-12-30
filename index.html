@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
@@ -477,128 +478,155 @@ window.addEventListener("load",()=>{
 });
 
 // ==================================
-// ربط محرك الفيديو في Google Colab
+// ربط محرك الفيديو DARK STUDIO AI
+// Google Colab + Wan 2.1
 // ==================================
 
-$("generateVideo").onclick = async ()=>{
- if(!$("story").value.trim()){
-  alert("اكتب وصف المشهد أولاً");
-  return;
- }
+$("generateVideo").onclick = async () => {
 
- if(generatedShots.length === 0){
-  buildShots();
-  if(generatedShots.length === 0) return;
- }
+    const story = $("story").value.trim();
 
- const apiURL = prompt(
-  "أدخل رابط Cloudflare الحالي لمحرك Dark Studio:"
- );
+    if (!story) {
+        alert("اكتب وصف المشهد أولاً");
+        return;
+    }
 
- if(!apiURL) return;
+    if (generatedShots.length === 0) {
+        buildShots();
+        if (generatedShots.length === 0) return;
+    }
 
- let parsedURL;
+    const apiURL = prompt(
+        "أدخل رابط Cloudflare الحالي لمحرك DARK STUDIO AI:"
+    );
 
- try{
-  parsedURL = new URL(apiURL.trim());
+    if (!apiURL) return;
 
-  if(parsedURL.protocol !== "https:"){
-   alert("يجب إدخال رابط HTTPS.");
-   return;
-  }
- }catch(e){
-  alert("الرابط غير صحيح.");
-  return;
- }
+    let baseURL;
 
- const token = prompt(
-  "أدخل مفتاح الاتصال الحالي من Google Colab:"
- );
+    try {
+        const parsedURL = new URL(apiURL.trim());
 
- if(!token) return;
+        if (parsedURL.protocol !== "https:") {
+            throw new Error("HTTPS required");
+        }
 
- const button = $("generateVideo");
- const status = $("videoStatus");
- const resultBox = $("videoResult");
+        baseURL = parsedURL.origin;
 
- button.disabled = true;
- status.textContent = "⏳ جاري الاتصال بمحرك الفيديو...";
- resultBox.innerHTML = "";
+    } catch (error) {
+        alert("رابط المحرك غير صحيح. أدخل رابط HTTPS.");
+        return;
+    }
 
- try{
-  const shotDescriptions = generatedShots.map(shot=>
-   shot.number + ". " + shot.title + ": " +
-   shot.description + " " +
-   shot.camera + " " + shot.effects
-  ).join("\n");
+    const token = prompt(
+        "أدخل مفتاح API الموجود في Google Colab:"
+    );
 
-  let promptText =
-   "Create a cinematic anime video. " +
-   "Character: " + $("character").value + ". " +
-   "Anime: " + $("anime").value + ". " +
-   "Style: " + $("style").value + ". " +
-   "Camera: " + $("camera").value + ". " +
-   "Story: " + $("story").value + ". " +
-   "Shot plan: " + shotDescriptions;
+    if (!token) return;
 
-  // الخادم الحالي يقبل 1000 حرف كحد أقصى
-  promptText = promptText.slice(0,1000);
+    const button = $("generateVideo");
+    const status = $("videoStatus");
+    const result = $("videoResult");
 
-  status.textContent = "⏳ يتم الآن توليد المقطع. قد يستغرق ذلك عدة دقائق...";
+    button.disabled = true;
+    result.innerHTML = "";
 
-  const response = await fetch(
-   parsedURL.origin + "/generate",
-   {
-    method:"POST",
-    headers:{
-     "Content-Type":"application/json",
-     "Authorization":"Bearer " + token
-    },
-    body:JSON.stringify({prompt:promptText})
-   }
-  );
+    status.textContent =
+        "⏳ جاري الاتصال بمحرك Wan 2.1...";
 
-  if(!response.ok){
-   const errorText = await response.text();
-   throw new Error(
-    "استجابة المحرك: " + response.status +
-    " — " + errorText.slice(0,400)
-   );
-  }
+    try {
 
-  const videoBlob = await response.blob();
+        const shotDescriptions = generatedShots.map(shot =>
+            `Shot ${shot.number}: ${shot.title}. ` +
+            `${shot.description}. ` +
+            `${shot.camera}. ${shot.effects}.`
+        ).join("\n");
 
-  if(!videoBlob.size){
-   throw new Error("استلم الموقع ملف فيديو فارغاً.");
-  }
+        let promptText = [
+            "Create a cinematic anime video.",
+            "Character: " + $("character").value,
+            "Anime: " + $("anime").value,
+            "Style: " + $("style").value,
+            "Camera: " + $("camera").value,
+            "Requested duration: " + $("duration").value + " seconds",
+            "Story: " + story,
+            "Shot plan:",
+            shotDescriptions,
+            "Maintain consistent character appearance, clothing and environment."
+        ].join("\n");
 
-  if(generatedVideoURL){
-   URL.revokeObjectURL(generatedVideoURL);
-  }
+        promptText = promptText.slice(0, 1000);
 
-  generatedVideoURL = URL.createObjectURL(videoBlob);
+        status.textContent =
+            "🎬 بدأ توليد الفيديو. قد تستغرق العملية عدة دقائق، لا تغلق الصفحة.";
 
-  const video = document.createElement("video");
-  video.src = generatedVideoURL;
-  video.controls = true;
-  video.playsInline = true;
-  video.preload = "metadata";
+        const response = await fetch(baseURL + "/generate", {
+            method: "POST",
 
-  const download = document.createElement("a");
-  download.href = generatedVideoURL;
-  download.download = "dark-studio-video.mp4";
-  download.textContent = "⬇ حفظ الفيديو على الجهاز";
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": "Bearer " + token
+            },
 
-  resultBox.appendChild(video);
-  resultBox.appendChild(download);
+            body: JSON.stringify({
+                prompt: promptText
+            })
+        });
 
-  status.textContent = "✅ تم توليد الفيديو واستلامه بنجاح.";
+        if (!response.ok) {
+            const errorText = await response.text();
 
- }catch(error){
-  status.textContent = "❌ " + error.message;
- }finally{
-  button.disabled = false;
- }
+            throw new Error(
+                "خطأ المحرك " +
+                response.status +
+                ": " +
+                errorText.slice(0, 400)
+            );
+        }
+
+        const videoBlob = await response.blob();
+
+        if (!videoBlob.size) {
+            throw new Error("ملف الفيديو المستلم فارغ.");
+        }
+
+        if (generatedVideoURL) {
+            URL.revokeObjectURL(generatedVideoURL);
+        }
+
+        generatedVideoURL = URL.createObjectURL(videoBlob);
+
+        const video = document.createElement("video");
+
+        video.src = generatedVideoURL;
+        video.controls = true;
+        video.playsInline = true;
+        video.preload = "metadata";
+
+        const download = document.createElement("a");
+
+        download.href = generatedVideoURL;
+        download.download = "dark-studio-video.mp4";
+        download.textContent = "⬇ تحميل الفيديو";
+
+        result.appendChild(video);
+        result.appendChild(download);
+
+        status.textContent =
+            "✅ تم توليد الفيديو واستلامه بنجاح!";
+
+    } catch (error) {
+
+        console.error("DARK STUDIO ERROR:", error);
+
+        status.textContent =
+            "❌ فشل توليد الفيديو: " + error.message;
+
+    } finally {
+
+        button.disabled = false;
+
+    }
 };
 
 </script>
