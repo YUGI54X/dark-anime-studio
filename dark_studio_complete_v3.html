@@ -1,0 +1,729 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#020817">
+<title>Dark Studio — Anime AI Studio</title>
+<style>
+:root{color-scheme:dark;--blue:#00bfff;--bg:#020817;--panel:#08182d;--line:#145b91;--muted:#9bbbd3;--green:#32d296;--red:#ff6b78}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#09213b 0,#020817 55%);color:#f4faff;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+header{height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;background:#030b1bef;border-bottom:1px solid #0878bb;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+.logo{font-size:22px;font-weight:900;font-style:italic}.logo span{color:#00caff}
+nav{display:flex;gap:15px;flex-wrap:wrap}nav a{color:#dff5ff;text-decoration:none;font-size:13px}
+main{max-width:1500px;margin:auto}.hero{padding:28px 18px 12px}.hero h1{font-size:clamp(25px,4vw,42px);margin:0 0 8px}.hero h1 span{color:var(--blue)}.hero p{color:var(--muted);margin:0;line-height:1.8}
+.statusbar{margin:15px 18px;padding:12px 15px;border:1px solid #15547f;border-radius:12px;background:#07172a;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13px}.dot{width:9px;height:9px;border-radius:50%;background:#e7ad45;display:inline-block}
+.tabs{display:flex;gap:8px;padding:10px 18px;overflow:auto}.tab{margin:0;background:#07182d;border:1px solid #164d76;white-space:nowrap}.tab.active{background:linear-gradient(110deg,#0079e8,#00a9cf);border-color:#00caff}
+.tools{padding:10px 18px 22px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:16px}
+.panel{background:linear-gradient(145deg,#0a1b32,#050d1b);border:1px solid var(--line);border-radius:15px;padding:16px;box-shadow:0 0 24px #007bff18;min-width:0}
+h2{font-size:18px;color:#5bdfff;margin:0 0 14px}h3{font-size:15px;color:#8be8ff;margin:15px 0 8px}
+label{display:block;margin:11px 0 6px;color:#b9d7ee;font-size:13px}
+input,textarea,select{width:100%;padding:11px;border-radius:9px;border:1px solid #1a5a88;background:#030d1b;color:white;font:inherit;min-width:0}
+textarea{min-height:100px;resize:vertical}input[type=file]{font-size:12px}
+button{margin:7px 4px 0 0;padding:11px 15px;border:1px solid #00baff;border-radius:9px;background:linear-gradient(110deg,#0079e8,#00aaff);color:white;font-weight:800;cursor:pointer;font:inherit}
+button:disabled{opacity:.5;cursor:wait}.secondary{background:#07182d;border-color:#22618c}.danger{background:#3b1422;border-color:#9d4057}.smallbtn{padding:7px 10px;font-size:12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.muted,small{color:var(--muted)}.hint{font-size:12px;color:#8eabc3;line-height:1.7}
+#preview{padding:12px;border:1px dashed #1679b7;border-radius:10px;color:#b8eaff;min-height:100px;line-height:1.8;overflow-wrap:anywhere}
+#preview img,.preview-img{display:block;width:100%;max-width:250px;margin-top:12px;border-radius:12px}
+#shots{display:grid;gap:11px;margin-top:13px}.shot,.item{padding:12px;border:1px solid #1268a9;border-radius:12px;background:#06152a;line-height:1.8;overflow-wrap:anywhere}.shot h3{margin:0 0 6px;color:#5bdfff}.shot p{margin:6px 0;color:#d8eafa;font-size:13px}
+.shot textarea{min-height:75px}.shot-actions{display:flex;gap:5px;flex-wrap:wrap}
+#videoStatus{margin-top:12px;line-height:1.8;overflow-wrap:anywhere}.progress{height:9px;background:#10263b;border-radius:20px;overflow:hidden;margin-top:9px}.progress>div{height:100%;width:0;background:linear-gradient(90deg,#0079e8,#00e0ff);transition:width .3s}
+#videoResult video{width:100%;border-radius:12px;margin-top:12px;background:#000}a.download{display:inline-block;color:#5bdfff;margin:10px 0}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}.item strong{color:#7de5ff}.item p{font-size:12px;color:#b8d2e7;overflow-wrap:anywhere}.badge{display:inline-block;padding:3px 8px;border:1px solid #28658d;border-radius:20px;font-size:11px;color:#9de8ff;margin:3px}
+.hidden{display:none!important}.clip-card{padding:10px;border:1px solid #1268a9;border-radius:10px;background:#06152a}.clip-card video{width:100%;margin-top:8px;border-radius:8px}.clip-actions{display:flex;gap:5px;flex-wrap:wrap}.notice{padding:10px;border-radius:9px;background:#182337;border:1px solid #40516a;color:#c8d9e8;font-size:12px;line-height:1.7;margin-top:10px}.notice.warn{border-color:#8c6830;background:#2a2112}.notice.ok{border-color:#1d7659;background:#09251f}
+hr{border:0;border-top:1px solid #164365;margin:15px 0}footer{text-align:center;padding:22px;color:#7594af;font-size:12px}
+@media(max-width:850px){.tools{grid-template-columns:1fr;padding:10px}.hero{padding:20px 12px}.statusbar{margin:10px 12px}.tabs{padding:8px 12px}.panel{padding:13px}}
+@media(max-width:480px){header{height:auto;min-height:54px;padding:9px 10px;gap:8px;align-items:flex-start;flex-direction:column}.logo{font-size:18px}nav{gap:12px}.grid2{grid-template-columns:1fr}.tools{padding:8px}.hero h1{font-size:27px}}
+
+.community-grid{display:grid;grid-template-columns:minmax(260px,.8fr) minmax(0,1.2fr);gap:14px}.feed-card{border:1px solid #185b87;background:#06152a;border-radius:13px;padding:13px;margin:10px 0}.feed-card video{width:100%;max-height:420px;background:#000;border-radius:9px}.feed-meta{color:#9bbbd3;font-size:12px}.feed-actions{display:flex;gap:7px;flex-wrap:wrap}.profile-head{display:flex;gap:12px;align-items:center}.avatar{width:54px;height:54px;border-radius:50%;background:#063d63;display:grid;place-items:center;font-size:24px;border:1px solid #1688bb}.auth-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}@media(max-width:850px){.community-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">🎬 Dark <span>Studio</span></div>
+ <nav><a href="#home">الرئيسية</a><a href="#editor">الاستوديو</a><a href="#gallery">المعرض</a><a href="#connection">اتصال المحرك</a><a href="#community" onclick="showTab('community');return false">المجتمع</a></nav>
+</header>
+<main id="home">
+ <section class="hero">
+  <h1>اصنع عالمك مع <span>Dark Studio</span></h1>
+  <p>استوديو صناعة الأنمي: من الفكرة والسيناريو إلى تخطيط اللقطات وتوليد الفيديو وإدارة مشاريعك.</p>
+ </section>
+ <div class="statusbar"><span class="dot" id="engineDot"></span><b>محرك Wan 2.1:</b><span id="engineState">لم يتم فحص الاتصال بعد</span><span class="badge">Google Colab · Cloudflare</span></div>
+ <div class="tabs">
+  <button class="tab active" data-tab="editor">🎬 المحرر</button>
+  <button class="tab" data-tab="characterPanel">🧍 الشخصية</button>
+  <button class="tab" data-tab="soundPanel">🔊 الصوت</button>
+  <button class="tab" data-tab="directorPanel">🎬 المخرج الذكي</button>
+  <button class="tab" data-tab="worldPanel">🌍 عالم الأنمي</button>
+  <button class="tab" data-tab="timelinePanel">🎞️ المونتاج</button>
+  <button class="tab" data-tab="gallery">🗂️ المشاريع</button>
+  <button class="tab" data-tab="connection">⚙️ الاتصال</button>
+  <button class="tab" data-tab="community">🌐 المجتمع</button>
+ </div>
+
+ <section class="tools" id="editor">
+  <div class="panel">
+   <h2>✎ محرر السيناريو والإنتاج</h2>
+   <label for="project">اسم المشروع</label><input id="project" value="مشهد أنمي جديد">
+   <div class="grid2">
+    <div><label for="character">اسم الشخصية</label><input id="character" placeholder="مثال: Naruto"></div>
+    <div><label for="anime">اسم الأنمي / العالم</label><input id="anime" placeholder="اسم العالم"></div>
+   </div>
+   <label for="story">وصف المشهد والقصة</label><textarea id="story" placeholder="اكتب ما يحدث، المكان، الحركة، المشاعر والإضاءة..."></textarea>
+   <div class="grid2">
+    <div><label for="style">نمط الأنمي</label><select id="style"><option>Impact Sakuga</option><option>Cinematic Anime</option><option>Dark Fantasy</option><option>Shonen Action</option><option>Studio Ghibli inspired</option><option>Cyberpunk Anime</option></select></div>
+    <div><label for="camera">حركة الكاميرا</label><select id="camera"><option>Dynamic tracking shot</option><option>Close-up</option><option>Wide cinematic shot</option><option>Orbit camera</option><option>Low angle hero shot</option><option>Handheld cinematic</option></select></div>
+   </div>
+   <div class="grid2">
+    <div><label for="duration">المدة المطلوبة</label><select id="duration"><option value="30">30 ثانية</option><option value="45">45 ثانية</option><option value="60">60 ثانية</option></select></div>
+    <div><label for="shotCount">عدد اللقطات</label><select id="shotCount"><option value="6">6 لقطات</option><option value="8" selected>8 لقطات</option><option value="12">12 لقطة</option></select></div>
+   </div>
+   <label for="effects">المؤثرات البصرية</label><select id="effects"><option>اختيار تلقائي حسب المشهد</option><option>Lightning and electric aura</option><option>Fire, sparks and smoke</option><option>Magic energy and particles</option><option>Speed lines and impact frames</option><option>Rain, fog and cinematic dust</option><option>Soft light and petals</option></select>
+   <label for="background">وصف الخلفية</label><textarea id="background" placeholder="مثال: مدينة يابانية ليلية تحت المطر، أضواء نيون..."></textarea>
+   <div class="notice">مولّد الخلفية هنا ينشئ وصفاً جاهزاً لإضافته إلى المشهد. إنشاء صورة خلفية فعلية يحتاج توصيل خدمة توليد صور.</div>
+   <div class="grid2">
+    <div><label for="reference">صورة مرجعية للشخصية</label><input id="reference" type="file" accept="image/*"></div>
+    <div><label for="bgReference">صورة مرجعية للخلفية</label><input id="bgReference" type="file" accept="image/*"></div>
+   </div>
+   <div id="referencePreview"></div><div id="bgPreview"></div>
+   <button id="generateShots">✨ إنشاء اللقطات تلقائياً</button>
+   <button id="prepare" class="secondary">تجهيز وصف المشروع</button>
+   <button id="generateVideo">🎥 توليد الفيديو فعلياً</button>
+   <div id="videoStatus"></div><div class="progress"><div id="progressBar"></div></div>
+   <div id="videoResult"></div>
+   <hr>
+   <button id="save" class="secondary">حفظ المشروع</button>
+   <button id="export" class="secondary">تصدير JSON</button>
+   <button id="newProject" class="secondary">مشروع جديد</button>
+   <p class="hint">التوليد الفعلي يستخدم واجهة POST /generate المعروفة لمحركك. المدة وعدد اللقطات في المحرر تخطيط إنتاج؛ استدعاء Wan الحالي يولّد مقطعاً واحداً لكل طلب، وليس فيلماً كاملاً تلقائياً.</p>
+  </div>
+
+  <div class="panel">
+   <h2>◈ معاينة المشروع واللقطات</h2>
+   <div id="preview">اكتب وصف المشهد ثم اضغط «إنشاء اللقطات تلقائياً».</div>
+   <div id="shots"></div>
+  </div>
+ </section>
+
+ <section class="tools hidden" id="characterPanel">
+  <div class="panel">
+   <h2>🧍 ملف الشخصية وثبات المظهر</h2>
+   <p class="hint">أضف مواصفات ثابتة للشخصية. تُضمّن هذه المواصفات في أوصاف اللقطات لتقليل اختلاف المظهر بين المشاهد.</p>
+   <label for="characterLook">المظهر الثابت</label><textarea id="characterLook" placeholder="الشعر، لون العينين، الملابس، العمر التقريبي للشخصية الخيالية، السمات المميزة..."></textarea>
+   <label for="characterOutfit">الملابس والإكسسوارات</label><textarea id="characterOutfit" placeholder="وصف الملابس والألوان والإكسسوارات التي يجب ألا تتغير"></textarea>
+   <label for="characterNegative">أشياء يجب تجنبها</label><textarea id="characterNegative" placeholder="تغيّر لون الشعر، اختلاف الملابس، تشوه اليدين..."></textarea>
+   <button id="applyCharacter">إضافة مواصفات الشخصية إلى المشروع</button>
+   <div id="characterPreview" class="notice">لم تتم إضافة مواصفات بعد.</div>
+  </div>
+  <div class="panel">
+   <h2>🖼️ المراجع المرئية</h2>
+   <p class="hint">يمكن معاينة الصور المرجعية محلياً وحفظ أسماء الملفات في المشروع. واجهة Wan الحالية تستقبل نصاً فقط، لذلك لا يتم إرسال الصور إلى النموذج حالياً.</p>
+   <div id="characterImages"></div>
+  </div>
+ </section>
+
+ <section class="tools hidden" id="soundPanel">
+  <div class="panel">
+   <h2>🔊 الصوت والموسيقى</h2>
+   <label for="voiceText">نص الحوار</label><textarea id="voiceText" placeholder="اكتب حوار الشخصية هنا..."></textarea>
+   <div class="grid2">
+    <div><label for="voiceType">نوع الصوت المقترح</label><select id="voiceType"><option>صوت أنمي حماسي</option><option>صوت هادئ</option><option>صوت شرير درامي</option><option>صوت طفولي</option><option>راوي سينمائي</option></select></div>
+    <div><label for="musicType">الموسيقى المقترحة</label><select id="musicType"><option>Epic orchestral</option><option>Emotional piano</option><option>Dark ambient</option><option>Fast battle music</option><option>Japanese traditional</option></select></div>
+   </div>
+   <label for="audioFiles">ملفات صوتية محلية (موسيقى / مؤثرات / حوار)</label><input id="audioFiles" type="file" accept="audio/*" multiple>
+   <div id="audioPreview" class="notice">لم تتم إضافة ملفات صوتية.</div>
+   <button id="saveSound" class="secondary">حفظ إعدادات الصوت في المشروع</button>
+   <div class="notice warn">رفع الملفات ومعاينتها متاح محلياً. توليد الأصوات ومزامنتها ودمجها داخل MP4 يحتاج إضافة خدمة صوتية إلى الخادم؛ لا يدعمها مسار Wan /generate الحالي.</div>
+  </div>
+  <div class="panel">
+   <h2>🎞️ تجميع الفيلم</h2>
+   <p class="hint">يمكن حفظ كل نتيجة فيديو ضمن معرض المشاريع وتنزيلها. دمج عدة مقاطع في ملف MP4 واحد يتطلب خدمة تركيب فيديو على الخادم أو إضافة FFmpeg إلى بيئة الإنتاج.</p>
+   <div id="filmList" class="gallery"></div>
+   <button id="refreshFilm" class="secondary">تحديث قائمة المقاطع</button>
+   <div class="notice">حالياً لا يتم الادعاء بوجود دمج تلقائي. سيتم تفعيل الدمج بعد توفير نقطة API مخصصة مثل /merge.</div>
+  </div>
+ </section>
+
+
+ <section class="tools hidden" id="directorPanel">
+  <div class="panel">
+   <h2>🎬 Dark Studio Director — المخرج الذكي</h2>
+   <p class="hint">حوّل فكرتك إلى خطة إنتاج متماسكة، مع إيقاع درامي وزوايا كاميرا وانتقالات مقترحة. هذه أدوات تخطيط محلية؛ التوليد الفعلي يتم عبر محرك Wan المتصل.</p>
+   <label for="genre">نوع العمل</label>
+   <select id="genre"><option>أكشن ومغامرة</option><option>فانتازيا مظلمة</option><option>دراما ومشاعر</option><option>كوميديا</option><option>غموض وتشويق</option><option>شريحة من الحياة</option></select>
+   <label for="directorMood">المزاج السينمائي</label>
+   <select id="directorMood"><option>ملحمي ومثير</option><option>هادئ وعاطفي</option><option>مظلم ومتوتر</option><option>مرح وسريع</option><option>غامض وساحر</option></select>
+   <label for="directorNotes">تعليمات المخرج الإضافية</label>
+   <textarea id="directorNotes" placeholder="مثال: ابدأ بهدوء ثم صعّد التوتر وصولاً إلى ذروة قوية."></textarea>
+   <button id="runDirector">✨ إخراج القصة وإنشاء خطة اللقطات</button>
+   <button id="exportDirector" class="secondary">تصدير ملف تعليمات المخرج</button>
+   <div id="directorOutput" class="notice">ستظهر هنا رؤية المخرج وتسلسل المشاهد.</div>
+  </div>
+  <div class="panel">
+   <h2>🧍 مولّد تصميم الشخصية</h2>
+   <p class="hint">ينشئ وصفاً احترافياً لورقة تصميم الشخصية (Character Sheet) لتستخدمه في خدمة توليد الصور التي تختارها. لا ينشئ صورة بنفسه دون توصيل مزود صور.</p>
+   <label for="charAge">الفئة العمرية للشخصية الخيالية</label><select id="charAge"><option>شاب بالغ</option><option>مراهق</option><option>طفل</option><option>بالغ</option><option>كبير في السن</option></select>
+   <label for="charPersonality">الشخصية والطباع</label><textarea id="charPersonality" placeholder="شجاع، هادئ، مرح، غامض..."></textarea>
+   <label for="charPower">القدرات أو العلامة المميزة</label><textarea id="charPower" placeholder="قدرة خاصة، ندبة، رمز، سلاح خيالي..."></textarea>
+   <button id="makeCharacterPrompt">إنشاء وصف ورقة الشخصية</button>
+   <div id="characterSheetPrompt" class="notice">أدخل التفاصيل ثم أنشئ وصف التصميم.</div>
+  </div>
+ </section>
+
+ <section class="tools hidden" id="worldPanel">
+  <div class="panel">
+   <h2>🌍 بناء عالم الأنمي</h2>
+   <p class="hint">أنشئ مرجعاً ثابتاً للعالم حتى لا تتغير تفاصيل البيئة بين اللقطات.</p>
+   <label for="worldName">اسم العالم</label><input id="worldName" placeholder="مثال: مملكة الظلال">
+   <div class="grid2">
+    <div><label for="worldEra">الزمن</label><select id="worldEra"><option>عصر خيالي قديم</option><option>اليابان المعاصرة</option><option>مستقبل سايبربانك</option><option>ما بعد نهاية العالم</option><option>عالم أسطوري</option></select></div>
+    <div><label for="worldClimate">الطقس السائد</label><select id="worldClimate"><option>معتدل ومشرق</option><option>ممطر وضبابي</option><option>ثلجي وبارد</option><option>حار وصحراوي</option><option>ليلي دائم</option></select></div>
+   </div>
+   <label for="worldPlaces">الأماكن المهمة</label><textarea id="worldPlaces" placeholder="المدينة الرئيسية، المدرسة، القلعة، الغابة..."></textarea>
+   <label for="worldRules">قواعد العالم وأسراره</label><textarea id="worldRules" placeholder="نظام القوى، القوانين، التاريخ، الأسرار..."></textarea>
+   <label for="worldPalette">الألوان والهوية البصرية</label><input id="worldPalette" placeholder="أزرق داكن، بنفسجي، أضواء ذهبية...">
+   <button id="buildWorld">إنشاء دليل العالم</button>
+   <button id="applyWorld" class="secondary">إضافة دليل العالم إلى الخلفية</button>
+   <div id="worldOutput" class="notice">لم يتم إنشاء دليل العالم بعد.</div>
+  </div>
+  <div class="panel">
+   <h2>🧩 مكتبة المواقع والمشاهد</h2>
+   <p class="hint">احفظ وصف المواقع الأساسية في المشروع وارجع إليها عند كتابة المشاهد.</p>
+   <label for="locationName">اسم الموقع</label><input id="locationName" placeholder="مثال: أكاديمية القمر">
+   <label for="locationDescription">وصف الموقع</label><textarea id="locationDescription" placeholder="المباني، الإضاءة، العناصر الثابتة، الجو العام..."></textarea>
+   <button id="saveLocation">إضافة الموقع إلى مكتبة العالم</button>
+   <div id="locationLibrary" class="gallery"></div>
+  </div>
+ </section>
+
+ <section class="tools hidden" id="timelinePanel">
+  <div class="panel">
+   <h2>🎞️ خط إنتاج الفيلم</h2>
+   <p class="hint">يمكن توليد كل لقطة كطلب مستقل إلى /generate ثم ترتيب المقاطع وتنزيلها. هذا يحوّل خطة المشاهد إلى مقاطع فعلية متتابعة بدلاً من إرسال القصة كلها في طلب واحد.</p>
+   <label for="batchMode">طريقة الإنتاج</label>
+   <select id="batchMode"><option value="all">توليد جميع اللقطات بالتتابع</option><option value="selected">توليد اللقطة الأولى فقط</option></select>
+   <button id="generateSequence">🚀 بدء إنتاج المقاطع</button>
+   <div id="sequenceStatus" class="notice">جاهز للإنتاج. تأكد من اتصال المحرك أولاً.</div>
+   <div class="progress"><div id="sequenceProgress" style="height:100%;width:0;background:linear-gradient(90deg,#0079e8,#00e0ff)"></div></div>
+   <h3>المقاطع الناتجة</h3><div id="timelineClips" class="gallery"></div>
+  </div>
+  <div class="panel">
+   <h2>✂️ ترتيب وتصدير الفيلم</h2>
+   <p class="hint">رتّب المقاطع، ثم صدّر قائمة إنتاج مرتبة. الدمج النهائي يحتاج نقطة API مخصصة في الخادم (مثلاً /merge) أو برنامج مونتاج خارجي؛ لا ندّعي أن ملفات MP4 المنفصلة أصبحت فيلماً واحداً.</p>
+   <button id="exportTimeline">تصدير قائمة المونتاج JSON</button>
+   <button id="downloadAllClips" class="secondary">عرض روابط تنزيل كل المقاطع</button>
+   <div id="timelineExport" class="notice">لم يتم إنشاء قائمة مونتاج بعد.</div>
+   <hr>
+   <h3>🎙️ توليد الحوار (اختياري)</h3>
+   <p class="hint">إذا أضفت لاحقاً endpoint متوافقاً مع POST /tts يمكن تفعيل توليد الصوت. حالياً يمكنك معاينة الملفات الصوتية المحلية في تبويب الصوت.</p>
+   <label for="ttsEndpoint">مسار خدمة الصوت الاختياري</label><input id="ttsEndpoint" value="/tts" placeholder="/tts">
+   <button id="ttsInfo" class="secondary">عرض متطلبات ربط خدمة الصوت</button>
+   <div id="ttsStatus" class="notice">خدمة الصوت غير موصولة. لا يتم إرسال نص الحوار إلى مسار غير معروف.</div>
+  </div>
+ </section>
+
+ <section class="tools hidden" id="gallery">
+  <div class="panel" style="grid-column:1/-1">
+   <h2>🗂️ معرض المشاريع والفيديوهات المحفوظة</h2>
+   <p class="hint">المشاريع تحفظ في تخزين المتصفح على هذا الجهاز. الفيديوهات الكبيرة لا تحفظ تلقائياً بعد إغلاق الصفحة؛ نزّلها للاحتفاظ بنسخة.</p>
+   <div id="projectGallery" class="gallery"></div>
+   <button id="refreshGallery" class="secondary">تحديث المعرض</button>
+  </div>
+ </section>
+
+ <section class="tools hidden" id="connection">
+  <div class="panel">
+   <h2>⚙️ اتصال محرك DARK STUDIO AI</h2>
+   <label for="apiURL">رابط Cloudflare Tunnel الحالي</label><input id="apiURL" type="url" placeholder="https://xxxx.trycloudflare.com">
+   <label for="apiToken">مفتاح API (إذا كان الخادم يتطلبه)</label><input id="apiToken" type="password" autocomplete="off" placeholder="لا تضع المفتاح في كود الموقع">
+   <p class="hint">رابط Quick Tunnel قد يتغير عند إعادة تشغيل Colab أو Cloudflare. أدخل الرابط الحالي هنا. لا تشارك مفتاح API مع أي شخص.</p>
+   <button id="checkConnection">فحص اتصال المحرك</button>
+   <div id="connectionStatus" class="notice">لم يتم فحص المحرك.</div>
+  </div>
+  <div class="panel">
+   <h2>ℹ️ توافق المحرك الحالي</h2>
+   <p>التهيئة التي تم اختبارها: Wan 2.1 T2V 1.3B على Tesla T4، مع CPU offload وVAE tiling. مسار التوليد المعروف هو <b>POST /generate</b> ويستقبل JSON يحتوي على prompt ويعيد ملف MP4.</p>
+   <p class="hint">لا توجد حالياً مواصفات مؤكدة لمسارات توليد الصور أو الصوت أو دمج الفيديو أو حالة المهمة. لذلك تظهر هذه الأدوات كإعدادات وتجهيزات واجهة ولا ترسل طلبات غير معروفة إلى الخادم.</p>
+   <div class="notice warn">إذا ظهر خطأ Failed to fetch فعادةً يلزم فحص رابط النفق، وتشغيل الخادم، وإعداد CORS في FastAPI للسماح لموقعك بإجراء الطلبات.</div>
+  </div>
+ </section>
+
+ <section class="tools hidden" id="community">
+  <div class="panel" style="grid-column:1/-1">
+   <h2>🌐 مجتمع Dark Studio</h2>
+   <p class="hint">سجّل الدخول، أنشئ ملفك، وانشر مقاطع Wan 2.1 في المجتمع لتظهر في صفحتك الشخصية. النشر لا يحدث إلا بعد ضغطك على زر النشر.</p>
+   <div class="notice warn">إعداد Supabase: أدخل عنوان المشروع ومفتاح publishable/anon. لا تضع service_role أو مفاتيح سرية في الموقع.</div>
+   <div class="grid2">
+    <div><label for="sbUrl">Supabase Project URL</label><input id="sbUrl" value="https://pylivltztjjwrpzuofnc.supabase.co"></div>
+    <div><label for="sbKey">Supabase publishable key</label><input id="sbKey" type="password" autocomplete="off" placeholder="sb_publishable_…"></div>
+   </div>
+   <button id="saveSb" class="secondary">حفظ إعداد Supabase على هذا الجهاز</button><button id="initSb">اتصال Supabase</button>
+   <div id="sbStatus" class="notice">لم يتم الاتصال بعد.</div>
+  </div>
+  <div class="community-grid" style="grid-column:1/-1">
+   <div class="panel">
+    <h2>👤 حساب العضو</h2>
+    <div class="auth-row"><div><label for="authEmail">البريد الإلكتروني</label><input id="authEmail" type="email" autocomplete="email"></div><div><label for="authPassword">كلمة المرور</label><input id="authPassword" type="password" autocomplete="current-password"></div></div>
+    <button id="signUp">إنشاء حساب</button><button id="signIn" class="secondary">دخول</button><button id="signOut" class="danger secondary">خروج</button>
+    <hr><div class="profile-head"><div class="avatar">🎬</div><div><b id="memberName">زائر</b><div class="feed-meta" id="memberEmail">سجّل الدخول للمتابعة</div></div></div>
+    <label for="profileName">اسم العرض</label><input id="profileName" maxlength="60" placeholder="اسمك في المجتمع">
+    <label for="profileBio">نبذة شخصية</label><textarea id="profileBio" rows="3" placeholder="عرّف بنفسك وبأعمالك"></textarea>
+    <button id="saveProfile">حفظ الملف الشخصي</button>
+    <button id="myPosts" class="secondary">عرض أعمالي</button>
+   </div>
+   <div class="panel">
+    <h2>🚀 نشر عمل جديد</h2>
+    <label for="postTitle">عنوان الفيديو</label><input id="postTitle" maxlength="100" placeholder="عنوان العمل">
+    <label for="postDescription">وصف العمل</label><textarea id="postDescription" rows="3" placeholder="اكتب وصفاً قصيراً"></textarea>
+    <label for="postVisibility">خصوصية المنشور</label><select id="postVisibility"><option value="public">عام — يظهر للجميع</option><option value="unlisted">برابط فقط</option><option value="private">خاص — لي فقط</option></select>
+    <div class="notice">يمكن نشر الفيديو الذي ولّدته للتو، أو اختيار ملف MP4 من جهازك. يجب تسجيل الدخول.</div>
+    <label><input id="useLatestVideo" type="checkbox" checked style="width:auto"> استخدام آخر فيديو تم توليده في هذه الجلسة</label>
+    <label><input id="autoPublish" type="checkbox" style="width:auto"> انشر الفيديو تلقائياً بعد التوليد (يتطلب تسجيل الدخول)</label>
+    <label for="uploadVideo">أو اختر ملف فيديو MP4</label><input id="uploadVideo" type="file" accept="video/mp4,video/webm">
+    <button id="publishVideo">نشر الفيديو في المجتمع</button><div id="publishStatus" class="notice">جاهز للنشر بعد الاتصال وتسجيل الدخول.</div>
+   </div>
+  </div>
+  <div class="panel" style="grid-column:1/-1">
+   <div class="row" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2>📰 موجز المجتمع</h2><button id="refreshFeed" class="secondary">تحديث المنشورات</button></div>
+   <div id="communityFeed"><p class="muted">اتصل بـ Supabase ثم حدّث المنشورات.</p></div>
+  </div>
+ </section>
+
+</main>
+<footer>DARK STUDIO · YOUR VISION, YOUR WORLD</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+let generatedShots=[], referenceURL=null, bgURL=null, generatedVideoURL=null;
+let videoLibrary=[], audioURLs=[];
+const STORAGE_KEY="darkStudioProjectsV2";
+const CURRENT_KEY="darkStudioDraftV2";
+
+function safe(s){return String(s??"").replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function projectList(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]")}catch{return []}}
+function setStatus(text,ok=null){$("engineState").textContent=text;$("engineDot").style.background=ok===true?"#32d296":ok===false?"#ff6575":"#e7ad45";}
+function showTab(id){
+ document.querySelectorAll(".tools").forEach(x=>x.classList.add("hidden"));
+ $(id).classList.remove("hidden");
+ document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x.dataset.tab===id));
+ if(id==="gallery")renderGallery(); if(id==="soundPanel")renderFilmList();
+}
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
+function previewFile(inputId,containerId,which){
+ $(inputId).addEventListener("change",()=>{
+  const f=$(inputId).files[0];$(containerId).innerHTML="";
+  if(which==="character"&&referenceURL)URL.revokeObjectURL(referenceURL);
+  if(which==="background"&&bgURL)URL.revokeObjectURL(bgURL);
+  if(!f)return;
+  const u=URL.createObjectURL(f);
+  if(which==="character"){referenceURL=u;window.referenceFileName=f.name;}
+  else{bgURL=u;window.bgFileName=f.name;}
+  const img=document.createElement("img");img.src=u;img.alt="معاينة الصورة";img.className="preview-img";$(containerId).appendChild(img);
+  const p=document.createElement("small");p.textContent=f.name;$(containerId).appendChild(p);
+ });
+}
+window.referenceFileName="";window.bgFileName="";
+previewFile("reference","referencePreview","character");previewFile("bgReference","bgPreview","background");
+
+const foodScene=[
+["تأسيس المكان","تبدأ اللقطة بكشف المطعم والشخصية أمام المنضدة.","لقطة واسعة ثم اقتراب تدريجي.","بخار خفيف وإضاءة دافئة."],
+["ظهور الوجبة","يُقدَّم وعاء رامين ساخن أمام الشخصية.","اقتراب من الوعاء ثم الوجه.","بخار وانعكاسات ضوئية."],
+["ردة فعل الشخصية","تنظر الشخصية إلى الطعام بحماس وتبتسم.","لقطة قريبة على الوجه.","إضاءة ناعمة وتفاصيل العينين."],
+["الاستعداد","تمسك الشخصية عيدان الطعام وتستعد للأكل.","لقطة قريبة على اليدين.","حركة يدين طبيعية."],
+["رفع النودلز","ترفع الشخصية النودلز باستخدام عيدان الطعام.","تتبع النودلز نحو الوجه.","تفاصيل طعام وبخار."],
+["تناول الطعام","تبدأ الشخصية بتناول النودلز بحماس.","لقطة جانبية متحركة.","حركة شعر وملابس."],
+["الاستمتاع","تغلق الشخصية عينيها وتبتسم بعد التذوق.","لقطة قريبة على الوجه.","تعبيرات مرحة."],
+["استمرار الوجبة","تلتقط الشخصية كمية أخرى من الطعام.","حركة جانبية قصيرة.","بخار وتفاصيل واضحة."],
+["لقطة المكان","تظهر أجواء المطعم والزبائن في الخلفية.","لقطة واسعة.","عمق ميداني."],
+["لحظة مرحة","ترفع الشخصية رأسها وتبتسم بسعادة.","اقتراب تدريجي.","تعبيرات وجه واضحة."],
+["طلب المزيد","تشير الشخصية بحماس إلى الوعاء.","تتبع حركة اليد.","إضاءة دافئة."],
+["الخاتمة","لقطة واسعة للشخصية داخل المطعم.","ابتعاد تدريجي للكاميرا.","تكوين سينمائي ختامي."]
+];
+const actionScene=[
+["ساحة المواجهة","تظهر الشخصية داخل ساحة المواجهة.","لقطة واسعة تتقدم نحو الشخصية.","غبار وإضاءة درامية."],
+["الاستعداد","تتخذ الشخصية وضعية استعداد وتنظر بتركيز.","لقطة متوسطة.","تحرك الملابس والشعر."],
+["لقطة العينين","تظهر عينا الشخصية في لقطة قريبة.","لقطة قريبة جداً.","ظلال درامية."],
+["بداية الحركة","تتحرك الشخصية بسرعة من مكانها.","تتبع جانبي سريع.","خطوط حركة وغبار."],
+["تطور المواجهة","تنفذ الشخصية حركة متتابعة.","تتبع ديناميكي.","مؤثرات بصرية."],
+["اللحظة الحاسمة","تصل الحركة إلى لحظة مؤثرة.","زاوية بطولية.","تأثيرات Sakuga."],
+["أثر الحركة","تظهر آثار الحركة على البيئة.","لقطة واسعة.","غبار وجزيئات."],
+["الخاتمة","تثبت الشخصية وقفتها النهائية.","تراجع بطيء.","إضاءة ختامية."]
+];
+const generalScene=[
+["تأسيس المشهد","تظهر البيئة التي تجري فيها الأحداث.","لقطة واسعة.","إضاءة سينمائية."],
+["ظهور الشخصية","تظهر الشخصية بوضوح داخل المكان.","لقطة متوسطة.","إضاءة ناعمة."],
+["التفاعل مع البيئة","تتفاعل الشخصية مع العناصر المحيطة.","حركة تتبع جانبية.","تفاصيل بيئية."],
+["التعبير","تظهر ردة فعل الشخصية تجاه الحدث.","لقطة قريبة.","تفاصيل العينين."],
+["تطور الحدث","يتطور الحدث الأساسي في المشهد.","تتبع ديناميكي.","مؤثرات متناسبة."],
+["تفاصيل الحركة","تظهر حركة الجسم والملابس والشعر.","كاميرا قريبة.","حركة انسيابية."],
+["اللحظة الرئيسية","تصل الأحداث إلى لحظتها الرئيسية.","زاوية سينمائية.","إضاءة درامية."],
+["ردة الفعل","تظهر ردة فعل الشخصية بعد الحدث.","لقطة متوسطة.","حركة خلفية ناعمة."],
+["تغير الأجواء","تتغير تفاصيل البيئة تدريجياً.","لقطة واسعة.","تغير الإضاءة."],
+["الذروة البصرية","تصل اللقطة إلى أقوى لحظة بصرية.","تتبع سريع.","مؤثرات قوية."],
+["الهدوء","تهدأ الحركة تدريجياً.","تراجع تدريجي.","انخفاض المؤثرات."],
+["الخاتمة السينمائية","تنتهي الأحداث بتكوين سينمائي.","ابتعاد بطيء.","إضاءة ختامية."]
+];
+function detectScene(s){
+ const t=s.toLowerCase();
+ if(/رامين|رامن|نودلز|طعام|يأكل|تاكل|تناول|يتناول|مطعم|وجبة|يشرب|يطبخ|ramen|noodles|eating|eat|restaurant|food|drinking/.test(t))return "food";
+ if(/قتال|يقاتل|معركة|هجوم|يضرب|يركض|نينجا|سيف|انفجار|يهاجم|fight|battle|attack|combat|ninja/.test(t))return "action";
+ return "general";
+}
+function characterConsistency(){
+ const look=$("characterLook").value.trim(),outfit=$("characterOutfit").value.trim(),negative=$("characterNegative").value.trim();
+ return [look&&"Character appearance: "+look,outfit&&"Fixed outfit and accessories: "+outfit,negative&&"Avoid: "+negative].filter(Boolean).join(". ");
+}
+function buildShots(){
+ const story=$("story").value.trim();if(!story){alert("اكتب وصف المشهد أولاً");return false;}
+ const character=$("character").value.trim()||"الشخصية الرئيسية",anime=$("anime").value.trim()||"عالم الأنمي";
+ const duration=Number($("duration").value),count=Number($("shotCount").value),each=duration/count;
+ const sceneType=detectScene(story),templates=sceneType==="food"?foodScene:sceneType==="action"?actionScene:generalScene;
+ const consistent=characterConsistency(),bg=$("background").value.trim(),fx=$("effects").value;
+ generatedShots=[];
+ for(let i=0;i<count;i++){
+  const index=Math.round(i*(templates.length-1)/(count-1)),t=templates[index];
+  generatedShots.push({number:i+1,title:t[0],start:+(i*each).toFixed(2),end:+((i+1)*each).toFixed(2),duration:+each.toFixed(2),character,anime,description:[t[1],"الشخصية: "+character,"الأنمي: "+anime,"القصة: "+story,consistent,bg&&"الخلفية: "+bg].filter(Boolean).join(". "),camera:$("camera").value+": "+t[2],effects:(fx.startsWith("اختيار")?t[3]:fx)+". "+t[3],style:$("style").value,sceneType,originalStory:story});
+ }
+ renderShots();return true;
+}
+function renderShots(){
+ const c=$("shots");c.innerHTML="";
+ generatedShots.forEach((s,i)=>{
+  const card=document.createElement("div");card.className="shot";
+  card.innerHTML=`<h3>🎬 اللقطة ${s.number}: ${safe(s.title)}</h3>
+  <small>من ${s.start} إلى ${s.end} ثانية · ${s.duration} ثانية</small>
+  <label>عنوان اللقطة</label><input data-field="title" value="${safe(s.title)}">
+  <label>وصف الحركة</label><textarea data-field="description">${safe(s.description)}</textarea>
+  <label>حركة الكاميرا</label><input data-field="camera" value="${safe(s.camera)}">
+  <label>المؤثرات</label><input data-field="effects" value="${safe(s.effects)}">
+  <div class="shot-actions"><button class="smallbtn secondary" data-action="up">↑ تقديم</button><button class="smallbtn secondary" data-action="down">↓ تأخير</button><button class="smallbtn secondary" data-action="copy">نسخ الوصف</button></div>`;
+  card.querySelectorAll("[data-field]").forEach(el=>el.addEventListener("change",()=>{s[el.dataset.field]=el.value;updatePreview();}));
+  card.querySelector('[data-action="up"]').onclick=()=>moveShot(i,-1);
+  card.querySelector('[data-action="down"]').onclick=()=>moveShot(i,1);
+  card.querySelector('[data-action="copy"]').onclick=()=>{navigator.clipboard?.writeText(s.description).then(()=>alert("تم نسخ وصف اللقطة")).catch(()=>alert("تعذر النسخ في هذا المتصفح"));};
+  c.appendChild(card);
+ });
+ updatePreview();
+}
+function moveShot(i,d){const j=i+d;if(j<0||j>=generatedShots.length)return;[generatedShots[i],generatedShots[j]]=[generatedShots[j],generatedShots[i]];generatedShots.forEach((s,k)=>s.number=k+1);renderShots();}
+function updatePreview(){
+ const s=generatedShots[0];$("preview").innerHTML=`<b>${safe($("project").value)}</b><br>الشخصية: ${safe($("character").value||"غير محددة")}<br>الأنمي: ${safe($("anime").value||"غير محدد")}<br>المدة المخططة: ${$("duration").value} ثانية<br>عدد اللقطات: ${generatedShots.length}<br>النمط: ${safe($("style").value)}<br>الكاميرا: ${safe($("camera").value)}<hr>${safe($("story").value)}<br><small>${s?"تم تجهيز أوصاف قابلة للتعديل.":"لم يتم إنشاء اللقطات بعد."}</small>`;
+}
+$("generateShots").onclick=buildShots;
+$("prepare").onclick=()=>{if(!generatedShots.length){buildShots();return;}renderShots();alert("تم تجهيز وصف المشروع.");};
+$("applyCharacter").onclick=()=>{if(!characterConsistency()){alert("أدخل وصفاً واحداً على الأقل للشخصية.");return;}if(generatedShots.length)buildShots();$("characterPreview").textContent=characterConsistency();alert("تمت إضافة مواصفات الشخصية إلى المشروع واللقطات.");};
+
+function getProjectData(){return {id:Date.now(),name:$("project").value,character:$("character").value,anime:$("anime").value,story:$("story").value,style:$("style").value,camera:$("camera").value,duration:$("duration").value,shotCount:$("shotCount").value,effects:$("effects").value,background:$("background").value,characterLook:$("characterLook").value,characterOutfit:$("characterOutfit").value,characterNegative:$("characterNegative").value,voiceText:$("voiceText").value,voiceType:$("voiceType").value,musicType:$("musicType").value,referenceFileName,bgFileName,shots:generatedShots,world:{name:$("worldName")?.value||"",era:$("worldEra")?.value||"",climate:$("worldClimate")?.value||"",places:$("worldPlaces")?.value||"",rules:$("worldRules")?.value||"",palette:$("worldPalette")?.value||"",locations:worldLocations},generator:"Dark Studio Wan 2.1 interface",updatedAt:new Date().toISOString()};}
+function fillProject(p){
+ $("project").value=p.name||"مشهد أنمي جديد";$("character").value=p.character||"";$("anime").value=p.anime||"";$("story").value=p.story||"";$("style").value=p.style||"Impact Sakuga";$("camera").value=p.camera||"Dynamic tracking shot";$("duration").value=p.duration||"30";$("shotCount").value=p.shotCount||"8";$("effects").value=p.effects||"اختيار تلقائي حسب المشهد";$("background").value=p.background||"";$("characterLook").value=p.characterLook||"";$("characterOutfit").value=p.characterOutfit||"";$("characterNegative").value=p.characterNegative||"";$("voiceText").value=p.voiceText||"";$("voiceType").value=p.voiceType||"صوت أنمي حماسي";$("musicType").value=p.musicType||"Epic orchestral";generatedShots=Array.isArray(p.shots)?p.shots:[];if(p.world){$("worldName").value=p.world.name||"";$("worldEra").value=p.world.era||"عصر خيالي قديم";$("worldClimate").value=p.world.climate||"معتدل ومشرق";$("worldPlaces").value=p.world.places||"";$("worldRules").value=p.world.rules||"";$("worldPalette").value=p.world.palette||"";worldLocations=Array.isArray(p.world.locations)?p.world.locations:[];if(typeof renderLocations==="function")renderLocations();}window.referenceFileName=p.referenceFileName||"";window.bgFileName=p.bgFileName||"";renderShots();
+}
+function saveProject(){
+ if(!$("story").value.trim()){alert("اكتب وصف المشهد قبل الحفظ.");return;}
+ const p=getProjectData(),list=projectList(),idx=list.findIndex(x=>x.id===p.id);
+ // Keep a stable project record ID in the current browser draft.
+ const existing=JSON.parse(localStorage.getItem(CURRENT_KEY)||"null");p.id=existing?.id||Date.now();
+ const at=list.findIndex(x=>x.id===p.id);if(at>=0)list[at]=p;else list.unshift(p);
+ try{localStorage.setItem(STORAGE_KEY,JSON.stringify(list));localStorage.setItem(CURRENT_KEY,JSON.stringify(p));alert("تم حفظ المشروع على هذا الجهاز.");renderGallery();}
+ catch(e){alert("مساحة التخزين غير كافية. صدّر JSON للاحتفاظ بالمشروع.");}
+}
+$("save").onclick=saveProject;
+$("export").onclick=()=>{
+ if(!$("story").value.trim()){alert("اكتب وصف المشهد أولاً.");return;}const blob=new Blob([JSON.stringify(getProjectData(),null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="dark-studio-project.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1200);
+};
+$("newProject").onclick=()=>{if(!confirm("بدء مشروع جديد؟ تأكد من حفظ المشروع الحالي."))return;fillProject({});$("story").value="";$("shots").innerHTML="";$("preview").textContent="اكتب وصف المشهد ثم أنشئ اللقطات.";};
+function renderGallery(){
+ const c=$("projectGallery"),list=projectList();c.innerHTML="";
+ if(!list.length){c.innerHTML='<p class="muted">لا توجد مشاريع محفوظة بعد.</p>';return;}
+ list.forEach(p=>{const el=document.createElement("div");el.className="item";el.innerHTML=`<strong>${safe(p.name||"مشروع بلا اسم")}</strong><p>${safe((p.story||"").slice(0,130))}</p><span class="badge">${(p.shots||[]).length} لقطة</span><span class="badge">${safe(p.duration||"—")} ثانية</span><div><button class="smallbtn" data-open>فتح</button><button class="smallbtn danger" data-delete>حذف</button><button class="smallbtn secondary" data-download>JSON</button></div>`;
+ el.querySelector("[data-open]").onclick=()=>{fillProject(p);showTab("editor");window.scrollTo({top:0,behavior:"smooth"});};
+ el.querySelector("[data-delete]").onclick=()=>{if(!confirm("حذف هذا المشروع؟"))return;localStorage.setItem(STORAGE_KEY,JSON.stringify(projectList().filter(x=>x.id!==p.id)));renderGallery();};
+ el.querySelector("[data-download]").onclick=()=>downloadJSON(p);c.appendChild(el);});
+}
+function downloadJSON(p){const blob=new Blob([JSON.stringify(p,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="dark-studio-project.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+$("refreshGallery").onclick=renderGallery;
+$("saveSound").onclick=()=>{try{localStorage.setItem("darkStudioSoundSettings",JSON.stringify({voiceText:$("voiceText").value,voiceType:$("voiceType").value,musicType:$("musicType").value}));alert("تم حفظ إعدادات الصوت.");}catch{alert("تعذر حفظ الإعدادات.");}};
+$("audioFiles").onchange=()=>{audioURLs.forEach(URL.revokeObjectURL);audioURLs=[];const files=[...$("audioFiles").files];$("audioPreview").innerHTML=files.length?files.map(f=>{const u=URL.createObjectURL(f);audioURLs.push(u);return `<div>${safe(f.name)} · ${(f.size/1024/1024).toFixed(2)} MB<br><audio controls src="${u}" style="width:100%;margin-top:5px"></audio></div>`}).join("<hr>"):"لم تتم إضافة ملفات صوتية.";};
+function renderFilmList(){const c=$("filmList");c.innerHTML=videoLibrary.length?videoLibrary.map(v=>`<div class="item"><strong>${safe(v.name)}</strong><p>تم توليده في ${safe(v.date)}</p><a class="download" href="${v.url}" download="${safe(v.name)}">تحميل المقطع</a></div>`).join(""):'<p class="muted">لا توجد مقاطع في الجلسة الحالية.</p>';}
+$("refreshFilm").onclick=renderFilmList;
+
+function setProgress(indeterminate){
+ const bar=$("progressBar");bar.style.width=indeterminate?"35%":"0%";bar.style.animation=indeterminate?"pulse 1.2s infinite alternate":"none";
+}
+async function checkEngine(){
+ const raw=$("apiURL").value.trim();if(!raw){$("connectionStatus").textContent="أدخل رابط Cloudflare أولاً.";return false;}
+ let base;try{const u=new URL(raw);if(u.protocol!=="https:")throw Error();base=u.origin;}catch{$("connectionStatus").textContent="الرابط غير صحيح. استخدم رابط HTTPS.";return false;}
+ $("connectionStatus").textContent="جارٍ فحص المحرك...";
+ try{const r=await fetch(base+"/",{method:"GET"});const t=await r.text();if(!r.ok)throw Error("HTTP "+r.status);$("connectionStatus").textContent="اتصال ناجح: "+t.slice(0,350);setStatus("متصل",true);return true;}
+ catch(e){$("connectionStatus").textContent="تعذر الاتصال: "+e.message+" — تحقق من تشغيل Colab والنفق وإعداد CORS.";setStatus("غير متصل",false);return false;}
+}
+$("checkConnection").onclick=checkEngine;
+
+$("generateVideo").onclick=async()=>{
+ const story=$("story").value.trim();if(!story){alert("اكتب وصف المشهد أولاً.");return;}
+ if(!generatedShots.length&&!buildShots())return;
+ const raw=$("apiURL").value.trim();if(!raw){showTab("connection");$("connectionStatus").textContent="أدخل رابط Cloudflare ثم افحص الاتصال قبل التوليد.";return;}
+ let base;try{const u=new URL(raw);if(u.protocol!=="https:")throw Error();base=u.origin;}catch{alert("رابط المحرك غير صحيح. أدخل رابط HTTPS.");return;}
+ const btn=$("generateVideo"),status=$("videoStatus"),result=$("videoResult");btn.disabled=true;result.innerHTML="";$("progressBar").style.width="12%";
+ status.textContent="⏳ جارٍ إرسال وصف المشهد إلى Wan 2.1...";
+ try{
+  const shots=generatedShots.map(s=>`Shot ${s.number}: ${s.title}. ${s.description}. ${s.camera}. ${s.effects}.`).join("\n");
+  const promptText=["Create a cinematic anime video.", "Character: "+$("character").value,"Anime: "+$("anime").value,"Character consistency: "+characterConsistency(),"Style: "+$("style").value,"Camera: "+$("camera").value,"Visual effects: "+$("effects").value,"Background: "+$("background").value,"Story: "+story,"Shot plan:",shots,"Maintain consistent character appearance, clothing and environment."].filter(Boolean).join("\n").slice(0,1000);
+  const headers={"Content-Type":"application/json"};const token=$("apiToken").value.trim();if(token)headers.Authorization="Bearer "+token;
+  setProgress(true);
+  const response=await fetch(base+"/generate",{method:"POST",headers,body:JSON.stringify({prompt:promptText})});
+  if(!response.ok){const msg=await response.text();throw Error("خطأ المحرك "+response.status+": "+msg.slice(0,400));}
+  const blob=await response.blob();if(!blob.size)throw Error("ملف الفيديو المستلم فارغ.");
+  if(generatedVideoURL)URL.revokeObjectURL(generatedVideoURL);generatedVideoURL=URL.createObjectURL(blob);
+  const video=document.createElement("video");video.src=generatedVideoURL;video.controls=true;video.playsInline=true;video.preload="metadata";
+  const a=document.createElement("a");a.href=generatedVideoURL;a.download="dark-studio-video.mp4";a.className="download";a.textContent="⬇ تحميل الفيديو MP4";
+  result.append(video,a);status.textContent="✅ استُلم الفيديو بنجاح من Wan 2.1."; $("progressBar").style.width="100%";setStatus("تم التوليد بنجاح",true);
+  window.latestGeneratedBlob=blob; videoLibrary.unshift({name:"dark-studio-video.mp4",url:generatedVideoURL,date:new Date().toLocaleString("ar")});renderFilmList();
+  if($("autoPublish")?.checked){try{await publishCurrentVideo();}catch(pubErr){sbMessage("publishStatus","تم توليد الفيديو لكن تعذر نشره تلقائياً: "+pubErr.message);showTab("community");}}
+ }catch(e){console.error(e);status.textContent="❌ فشل توليد الفيديو: "+e.message+" — إذا ظهر Failed to fetch فتحقق من رابط النفق وCORS.";setStatus("تعذر التوليد",false);$("progressBar").style.width="0%";}
+ finally{btn.disabled=false;}
+};
+
+
+// === إضافات المخرج الذكي، بناء العالم، تصميم الشخصية وخط الإنتاج ===
+let timelineItems = [];
+let worldLocations = [];
+
+function directorPlanText(){
+ const genre=$("genre").value, mood=$("directorMood").value, notes=$("directorNotes").value.trim();
+ const story=$("story").value.trim();
+ const plan=[
+  "DARK STUDIO — DIRECTOR'S PRODUCTION NOTES",
+  "Project: "+$("project").value,
+  "Genre: "+genre,
+  "Cinematic mood: "+mood,
+  "Story: "+story,
+  "Character: "+$("character").value,
+  "Character bible: "+characterConsistency(),
+  "World: "+$("worldName").value,
+  "World bible: "+($("worldOutput").dataset.text||""),
+  "Director instructions: "+notes,
+  "Shot order:"
+ ];
+ generatedShots.forEach(s=>plan.push(`${s.number}. ${s.title} | ${s.start}-${s.end}s | ${s.camera} | ${s.description} | FX: ${s.effects}`));
+ return plan.join("\n");
+}
+$("runDirector").onclick=()=>{
+ if(!$("story").value.trim()){alert("اكتب القصة في المحرر أولاً.");showTab("editor");return;}
+ if(!generatedShots.length&&!buildShots())return;
+ const mood=$("directorMood").value, genre=$("genre").value, notes=$("directorNotes").value.trim();
+ const directions=[
+  `Genre: ${genre}. Cinematic mood: ${mood}.`,
+  "Structure: establish the location, introduce the character, build anticipation, deliver the central event, show the emotional reaction, and finish with a memorable cinematic closing image.",
+  "Visual continuity: keep the same face, hairstyle, outfit, body proportions, and environment in every shot.",
+  notes
+ ].filter(Boolean).join(" ");
+ generatedShots=generatedShots.map((s,i)=>({...s,
+  description:s.description+" Director's vision: "+directions,
+  transition:i===0?"افتتاحية تأسيسية":i===generatedShots.length-1?"خاتمة سينمائية":"انتقال حركي متصل",
+  pacing:i===0?"تمهيد":i===generatedShots.length-1?"إغلاق":"تصاعد درامي"
+ }));
+ renderShots();
+ $("directorOutput").dataset.text=directorPlanText();
+ $("directorOutput").textContent="تم إعداد الرؤية الإخراجية وتحديث "+generatedShots.length+" لقطات. راجع الأوصاف في المحرر قبل الإنتاج.";
+};
+$("exportDirector").onclick=()=>{
+ const text=directorPlanText(), blob=new Blob([text],{type:"text/plain;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download="dark-studio-director-notes.txt";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+$("makeCharacterPrompt").onclick=()=>{
+ const prompt=[
+  "Create a professional anime character model sheet, clean neutral background, full body front view, side view, back view, three expressive face close-ups, consistent proportions and exact same outfit in every view.",
+  "Character name: "+($("character").value||"Main character"),
+  "Anime world: "+($("anime").value||$("worldName").value),
+  "Age category: "+$("charAge").value,
+  "Appearance: "+$("characterLook").value,
+  "Outfit: "+$("characterOutfit").value,
+  "Personality: "+$("charPersonality").value,
+  "Special ability or identifying feature: "+$("charPower").value,
+  "Continuity rules: "+$("characterNegative").value,
+  "High quality anime concept art, detailed linework, coherent color palette."
+ ].join("\n");
+ $("characterSheetPrompt").textContent=prompt;
+ $("characterSheetPrompt").dataset.text=prompt;
+};
+function worldBible(){
+ return [
+  "World name: "+$("worldName").value,
+  "Era: "+$("worldEra").value,
+  "Climate: "+$("worldClimate").value,
+  "Important places: "+$("worldPlaces").value,
+  "World rules and lore: "+$("worldRules").value,
+  "Visual palette: "+$("worldPalette").value
+ ].join("\n");
+}
+$("buildWorld").onclick=()=>{
+ const t=worldBible();$("worldOutput").dataset.text=t;
+ $("worldOutput").textContent=t+"\n\nContinuity: keep architecture, weather, lighting language, geography and palette consistent between all scenes.";
+};
+$("applyWorld").onclick=()=>{
+ const t=$("worldOutput").dataset.text||worldBible();
+ if(!t.replace(/[^a-zA-Zء-ي0-9]/g,"").trim()){alert("أدخل بعض تفاصيل العالم أولاً.");return;}
+ $("background").value=[$("background").value.trim(),t,"Maintain the same world design and environmental continuity."].filter(Boolean).join("\n");
+ alert("تمت إضافة دليل العالم إلى وصف الخلفية.");
+};
+$("saveLocation").onclick=()=>{
+ const name=$("locationName").value.trim(),description=$("locationDescription").value.trim();
+ if(!name||!description){alert("أدخل اسم الموقع ووصفه.");return;}
+ worldLocations.push({name,description});renderLocations();$("locationName").value="";$("locationDescription").value="";
+};
+function renderLocations(){
+ const c=$("locationLibrary");c.innerHTML="";
+ if(!worldLocations.length){c.textContent="لم تتم إضافة مواقع بعد.";return;}
+ worldLocations.forEach((v,i)=>{
+  const el=document.createElement("div");el.className="item";
+  el.innerHTML=`<strong>${safe(v.name)}</strong><p>${safe(v.description)}</p><button class="smallbtn" data-use>استخدام في الخلفية</button><button class="smallbtn danger" data-del>حذف</button>`;
+  el.querySelector("[data-use]").onclick=()=>{$("background").value=[$("background").value,v.name+": "+v.description].filter(Boolean).join("\n");showTab("editor");};
+  el.querySelector("[data-del]").onclick=()=>{worldLocations.splice(i,1);renderLocations();};
+  c.appendChild(el);
+ });
+}
+function renderTimeline(){
+ const c=$("timelineClips");c.innerHTML="";
+ if(!timelineItems.length){c.textContent="لم يتم توليد مقاطع في خط الإنتاج بعد.";return;}
+ timelineItems.forEach((v,i)=>{
+  const el=document.createElement("div");el.className="clip-card";
+  el.innerHTML=`<strong>${safe(v.title)}</strong><p class="hint">المقطع ${i+1} · ${safe(v.date)}</p><video controls playsinline src="${v.url}"></video><div class="clip-actions"><button class="smallbtn secondary" data-up>↑</button><button class="smallbtn secondary" data-down>↓</button><button class="smallbtn secondary" data-save>تنزيل</button><button class="smallbtn danger" data-remove>حذف</button></div>`;
+  el.querySelector("[data-up]").onclick=()=>{if(i>0){[timelineItems[i-1],timelineItems[i]]=[timelineItems[i],timelineItems[i-1]];renderTimeline();}};
+  el.querySelector("[data-down]").onclick=()=>{if(i<timelineItems.length-1){[timelineItems[i+1],timelineItems[i]]=[timelineItems[i],timelineItems[i+1]];renderTimeline();}};
+  el.querySelector("[data-save]").onclick=()=>downloadBlob(v.blob,v.filename);
+  el.querySelector("[data-remove]").onclick=()=>{URL.revokeObjectURL(v.url);timelineItems.splice(i,1);renderTimeline();};
+  c.appendChild(el);
+ });
+}
+function downloadBlob(blob,name){
+ const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+async function generateOneShot(shot,index,total){
+ const raw=$("apiURL").value.trim(),u=new URL(raw),base=u.origin;
+ const headers={"Content-Type":"application/json"},token=$("apiToken").value.trim();if(token)headers.Authorization="Bearer "+token;
+ const prompt=[
+  "Create one cinematic anime video shot. This is shot "+shot.number+" of "+total+".",
+  "Project: "+$("project").value,
+  "Character: "+shot.character,
+  "Character continuity: "+characterConsistency(),
+  "World continuity: "+($("worldOutput").dataset.text||$("background").value),
+  "Style: "+shot.style,
+  "Shot title: "+shot.title,
+  "Action and scene: "+shot.description,
+  "Camera: "+shot.camera,
+  "Visual effects: "+shot.effects,
+  "Maintain the exact same character design and outfit. No subtitles, no logos."
+ ].join("\n").slice(0,1800);
+ const response=await fetch(base+"/generate",{method:"POST",headers,body:JSON.stringify({prompt})});
+ if(!response.ok)throw Error("المقطع "+(index+1)+" — HTTP "+response.status+": "+(await response.text()).slice(0,250));
+ const blob=await response.blob();if(!blob.size)throw Error("المقطع "+(index+1)+" فارغ.");
+ const url=URL.createObjectURL(blob);
+ return {title:shot.title,filename:`dark-studio-shot-${String(shot.number).padStart(2,"0")}.mp4`,blob,url,date:new Date().toLocaleString("ar"),shotNumber:shot.number};
+}
+$("generateSequence").onclick=async()=>{
+ if(!generatedShots.length&&!buildShots())return;
+ if(!$("apiURL").value.trim()){showTab("connection");alert("أدخل رابط المحرك أولاً.");return;}
+ try{const u=new URL($("apiURL").value.trim());if(u.protocol!=="https:")throw Error();}catch{alert("رابط المحرك يجب أن يكون HTTPS صحيحاً.");return;}
+ const btn=$("generateSequence"),status=$("sequenceStatus"),bar=$("sequenceProgress");
+ const shots=$("batchMode").value==="selected"?generatedShots.slice(0,1):[...generatedShots];
+ btn.disabled=true;timelineItems=[];renderTimeline();bar.style.width="0%";
+ try{
+  for(let i=0;i<shots.length;i++){
+   status.textContent=`جارٍ توليد اللقطة ${i+1} من ${shots.length}: ${shots[i].title}`;
+   const item=await generateOneShot(shots[i],i,shots.length);timelineItems.push(item); window.latestGeneratedBlob=item.blob;
+   bar.style.width=((i+1)/shots.length*100)+"%";renderTimeline();
+  }
+  status.textContent=`اكتمل توليد ${timelineItems.length} مقطعاً. المقاطع منفصلة ويمكن تنزيلها أو ترتيبها.`;
+  videoLibrary.unshift(...timelineItems.map(v=>({name:v.filename,url:v.url,date:v.date})));renderFilmList();
+ }catch(e){status.textContent="توقف الإنتاج: "+e.message+" — تحقق من إعداد CORS وحالة خادم Wan."; }
+ finally{btn.disabled=false;}
+};
+$("exportTimeline").onclick=()=>{
+ const data={project:$("project").value,createdAt:new Date().toISOString(),note:"قائمة مونتاج؛ الملفات منفصلة وليست ملفاً مدمجاً.",clips:timelineItems.map((v,i)=>({order:i+1,title:v.title,filename:v.filename,shotNumber:v.shotNumber}))};
+ downloadBlob(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),"dark-studio-edit-list.json");
+ $("timelineExport").textContent=`تم تصدير قائمة ترتيب تحتوي على ${timelineItems.length} مقاطع.`;
+};
+$("downloadAllClips").onclick=()=>{
+ if(!timelineItems.length){alert("لا توجد مقاطع لتنزيلها.");return;}
+ timelineItems.forEach((v,i)=>setTimeout(()=>downloadBlob(v.blob,v.filename),i*500));
+};
+$("ttsInfo").onclick=()=>{
+ $("ttsStatus").textContent="لربط الصوت فعلياً: أضف إلى الخادم POST "+($("ttsEndpoint").value||"/tts")+" يستقبل JSON مثل {text, voice, language} ويعيد ملف audio/*، مع CORS. لم يتم إرسال أي طلب لأن واجهة الخادم الحالية لا تؤكد وجود هذا المسار.";
+};
+
+window.addEventListener("load",()=>{
+ try{
+  const p=JSON.parse(localStorage.getItem(CURRENT_KEY)||"null");
+  if(p)fillProject(p);
+  else{const old=JSON.parse(localStorage.getItem("darkStudioDraft")||"null");if(old)fillProject(old);}
+  const snd=JSON.parse(localStorage.getItem("darkStudioSoundSettings")||"null");if(snd){$("voiceText").value=snd.voiceText||"";$("voiceType").value=snd.voiceType||"صوت أنمي حماسي";$("musicType").value=snd.musicType||"Epic orchestral";}
+ }catch(e){console.log("تعذر استعادة المشروع",e);}
+ renderGallery();renderFilmList();
+});
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+
+// === Supabase Community: auth, profiles, video storage, posts, likes and comments ===
+let dsSupabase=null, dsUser=null;
+function sbConfig(){return {url:$('sbUrl').value.trim().replace(/\/$/,''),key:$('sbKey').value.trim()};}
+function sbReady(){if(!dsSupabase)throw new Error('اتصل بـ Supabase أولاً.');if(!dsUser)throw new Error('سجّل الدخول أولاً.');}
+function sbMessage(id,msg,ok=false){const el=$(id);if(el){el.textContent=msg;el.className='notice '+(ok?'ok':'');}}
+function escapeAttr(v){return safe(v).replace(/`/g,'&#96;');}
+async function initDarkSupabase(){
+ const c=sbConfig();if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(c.url)||!c.key)throw new Error('أدخل رابط Supabase ومفتاح publishable صحيحين.');
+ if(!window.supabase?.createClient)throw new Error('تعذر تحميل مكتبة Supabase. تحقق من الاتصال بالإنترنت.');
+ dsSupabase=window.supabase.createClient(c.url,c.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+ const {data,error}=await dsSupabase.auth.getSession();if(error)throw error;dsUser=data.session?.user||null;
+ dsSupabase.auth.onAuthStateChange((_event,session)=>{dsUser=session?.user||null;renderMemberState();if(dsUser){loadOwnProfile().catch(e=>sbMessage('sbStatus',e.message));loadCommunityFeed();}});
+ renderMemberState();if(dsUser)await loadOwnProfile();await loadCommunityFeed();
+ sbMessage('sbStatus','تم الاتصال بـ Supabase بنجاح.'+(dsUser?' أنت مسجل الدخول.':' سجّل الدخول أو أنشئ حساباً.'),true);
+}
+function renderMemberState(){
+ $('memberName').textContent=dsUser?(dsUser.user_metadata?.display_name||dsUser.email?.split('@')[0]||'عضو Dark Studio'):'زائر';
+ $('memberEmail').textContent=dsUser?.email||'سجّل الدخول للمتابعة';
+}
+async function loadOwnProfile(){if(!dsUser)return;const {data,error}=await dsSupabase.from('profiles').select('username,display_name,bio').eq('id',dsUser.id).maybeSingle();if(error)throw error;if(data){$('profileName').value=data.display_name||'';$('profileBio').value=data.bio||'';$('memberName').textContent=data.display_name||data.username||'عضو';}}
+$('saveSb').onclick=()=>{const c=sbConfig();if(!c.url||!c.key){sbMessage('sbStatus','أدخل عنوان المشروع والمفتاح أولاً.');return;}localStorage.setItem('darkStudioSupabaseConfig',JSON.stringify(c));sbMessage('sbStatus','تم حفظ الإعدادات محلياً على هذا الجهاز.',true);};
+$('initSb').onclick=async()=>{try{await initDarkSupabase();localStorage.setItem('darkStudioSupabaseConfig',JSON.stringify(sbConfig()));}catch(e){sbMessage('sbStatus','فشل الاتصال: '+e.message);}};
+$('signUp').onclick=async()=>{try{if(!dsSupabase)await initDarkSupabase();const email=$('authEmail').value.trim(),password=$('authPassword').value;if(!email||password.length<8)throw new Error('أدخل بريداً صحيحاً وكلمة مرور من 8 أحرف على الأقل.');const name=$('profileName').value.trim()||email.split('@')[0];const {data,error}=await dsSupabase.auth.signUp({email,password,options:{data:{display_name:name}}});if(error)throw error;dsUser=data.user;renderMemberState();sbMessage('sbStatus',data.session?'تم إنشاء الحساب وتسجيل الدخول.':'تم إنشاء الحساب. تحقق من بريدك لتأكيده ثم سجّل الدخول.',true);}catch(e){sbMessage('sbStatus','تعذر إنشاء الحساب: '+e.message);}};
+$('signIn').onclick=async()=>{try{if(!dsSupabase)await initDarkSupabase();const {data,error}=await dsSupabase.auth.signInWithPassword({email:$('authEmail').value.trim(),password:$('authPassword').value});if(error)throw error;dsUser=data.user;renderMemberState();await loadOwnProfile();await loadCommunityFeed();sbMessage('sbStatus','تم تسجيل الدخول بنجاح.',true);}catch(e){sbMessage('sbStatus','تعذر تسجيل الدخول: '+e.message);}};
+$('signOut').onclick=async()=>{try{if(dsSupabase){const {error}=await dsSupabase.auth.signOut();if(error)throw error;}dsUser=null;renderMemberState();sbMessage('sbStatus','تم تسجيل الخروج.',true);}catch(e){sbMessage('sbStatus',e.message);}};
+$('saveProfile').onclick=async()=>{try{sbReady();const display_name=$('profileName').value.trim();if(!display_name)throw new Error('أدخل اسم العرض.');const username='member_'+dsUser.id.replaceAll('-','').slice(0,20);const {error}=await dsSupabase.from('profiles').upsert({id:dsUser.id,username,display_name,bio:$('profileBio').value.trim(),updated_at:new Date().toISOString()},{onConflict:'id'});if(error)throw error;$('memberName').textContent=display_name;sbMessage('sbStatus','تم حفظ ملفك الشخصي.',true);}catch(e){sbMessage('sbStatus','تعذر حفظ الملف: '+e.message);}};
+async function publishCurrentVideo(){
+ sbReady();let blob=null,filename='dark-studio-'+Date.now()+'.mp4';
+ if($('useLatestVideo').checked){blob=window.latestGeneratedBlob;if(!blob)throw new Error('لا يوجد فيديو مولّد في هذه الجلسة.');}
+ else{const f=$('uploadVideo').files[0];if(!f)throw new Error('اختر ملف فيديو أولاً.');blob=f;filename=f.name||filename;}
+ if(blob.size>500*1024*1024)throw new Error('حجم الفيديو يتجاوز الحد الوقائي 500MB.');
+ const ext=(filename.split('.').pop()||'mp4').toLowerCase().replace(/[^a-z0-9]/g,'');const path=dsUser.id+'/'+crypto.randomUUID()+'.'+(ext||'mp4');
+ sbMessage('publishStatus','جارٍ رفع الفيديو إلى Supabase Storage…');
+ const {error:upErr}=await dsSupabase.storage.from('videos').upload(path,blob,{contentType:blob.type||'video/mp4',upsert:false});if(upErr)throw upErr;
+ const title=$('postTitle').value.trim()||$('project').value.trim()||'عمل أنمي جديد';
+ const {data:post,error}=await dsSupabase.from('posts').insert({user_id:dsUser.id,title,description:$('postDescription').value.trim(),video_path:path,visibility:$('postVisibility').value}).select('id').single();
+ if(error){await dsSupabase.storage.from('videos').remove([path]);throw error;}
+ sbMessage('publishStatus','تم رفع الفيديو ونشره بنجاح. رقم المنشور: '+post.id,true);await loadCommunityFeed();
+}
+$('publishVideo').onclick=async()=>{const b=$('publishVideo');b.disabled=true;try{await publishCurrentVideo();}catch(e){sbMessage('publishStatus','فشل النشر: '+e.message);}finally{b.disabled=false;}};
+async function loadCommunityFeed(ownOnly=false){
+ if(!dsSupabase){$('communityFeed').innerHTML='<p class="muted">اتصل بـ Supabase أولاً.</p>';return;}
+ $('communityFeed').textContent='جارٍ تحميل المنشورات…';
+ let q=dsSupabase.from('posts').select('id,user_id,title,description,video_path,visibility,created_at,profiles(display_name,username)').order('created_at',{ascending:false}).limit(40);
+ if(ownOnly){if(!dsUser)throw new Error('سجّل الدخول لعرض أعمالك.');q=q.eq('user_id',dsUser.id);}
+ const {data,error}=await q;if(error)throw error;if(!data?.length){$('communityFeed').innerHTML='<p class="muted">لا توجد منشورات حتى الآن.</p>';return;}
+ const ids=data.map(p=>p.id);const {data:likes}=await dsSupabase.from('likes').select('post_id,user_id').in('post_id',ids);const {data:comments}=await dsSupabase.from('comments').select('id,post_id,user_id,body,created_at,profiles(display_name)').in('post_id',ids).order('created_at',{ascending:true});
+ $('communityFeed').innerHTML='';
+ for(const p of data){const {data:pub,error:signErr}=await dsSupabase.storage.from('videos').createSignedUrl(p.video_path,3600);if(signErr)throw signErr;const who=p.profiles?.display_name||p.profiles?.username||'عضو Dark Studio';const plikes=(likes||[]).filter(x=>x.post_id===p.id);const liked=!!dsUser&&plikes.some(x=>x.user_id===dsUser.id);const pc=(comments||[]).filter(x=>x.post_id===p.id);
+ const card=document.createElement('article');card.className='feed-card';card.innerHTML=`<div class="feed-meta">${safe(who)} · ${new Date(p.created_at).toLocaleString('ar')} · ${safe(p.visibility)}</div><h3>${safe(p.title)}</h3><p>${safe(p.description||'')}</p><video controls playsinline preload="metadata" src="${escapeAttr(pub.signedUrl)}"></video><div class="feed-actions"><button class="smallbtn secondary" data-like>${liked?'♥ إلغاء الإعجاب':'♡ إعجاب'} (${plikes.length})</button><button class="smallbtn secondary" data-comment>إضافة تعليق (${pc.length})</button>${dsUser?.id===p.user_id?'<button class="smallbtn danger" data-delete>حذف المنشور</button>':''}</div><div class="comments">${pc.map(c=>`<p class="feed-meta"><b>${safe(c.profiles?.display_name||'عضو')}:</b> ${safe(c.body)}</p>`).join('')}</div><div class="comment-form hidden"><input maxlength="2000" placeholder="اكتب تعليقاً…"><button class="smallbtn" data-send>إرسال</button></div>`;
+ card.querySelector('[data-like]').onclick=async()=>{try{sbReady();if(liked){const {error}=await dsSupabase.from('likes').delete().eq('post_id',p.id).eq('user_id',dsUser.id);if(error)throw error;}else{const {error}=await dsSupabase.from('likes').insert({post_id:p.id,user_id:dsUser.id});if(error)throw error;}await loadCommunityFeed(ownOnly);}catch(e){alert('تعذر تسجيل الإعجاب: '+e.message);}};
+ card.querySelector('[data-comment]').onclick=()=>card.querySelector('.comment-form').classList.toggle('hidden');card.querySelector('[data-send]').onclick=async()=>{try{sbReady();const input=card.querySelector('.comment-form input'),body=input.value.trim();if(!body)throw new Error('اكتب تعليقاً.');const {error}=await dsSupabase.from('comments').insert({post_id:p.id,user_id:dsUser.id,body});if(error)throw error;await loadCommunityFeed(ownOnly);}catch(e){alert('تعذر إضافة التعليق: '+e.message);}};
+ const del=card.querySelector('[data-delete]');if(del)del.onclick=async()=>{if(!confirm('حذف المنشور؟'))return;try{const {error}=await dsSupabase.from('posts').delete().eq('id',p.id);if(error)throw error;await dsSupabase.storage.from('videos').remove([p.video_path]);await loadCommunityFeed(ownOnly);}catch(e){alert('تعذر حذف المنشور: '+e.message);}};
+ $('communityFeed').appendChild(card);
+ }
+}
+$('refreshFeed').onclick=()=>loadCommunityFeed().catch(e=>sbMessage('sbStatus',e.message));$('myPosts').onclick=()=>loadCommunityFeed(true).catch(e=>sbMessage('sbStatus',e.message));
+window.addEventListener('load',()=>{try{const c=JSON.parse(localStorage.getItem('darkStudioSupabaseConfig')||'null');if(c){$('sbUrl').value=c.url||$('sbUrl').value;$('sbKey').value=c.key||'';}}catch{};});
+
+</script>
+</body>
+</html>
